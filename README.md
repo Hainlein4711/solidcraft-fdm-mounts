@@ -12,7 +12,7 @@ Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **7 print-ready har
 
 ## Install
 
-1. **Via SolidCraft Workshop** *(recommended)*: search for **FDM Mounts & Hardware** in the SolidCraft Workshop and click **Install**.
+1. **Via SolidCraft Workshop** *(recommended)*: Open **[FDM Mounts & Hardware on SolidCraft Workshop](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts)** and click **Open in SolidCraft**.
 2. **Install from URL**: in SolidCraft open **Plugins -> Install from URL** and paste the latest release ZIP URL from [Releases](https://github.com/Hainlein4711/solidcraft-fdm-mounts/releases/latest) (`fdm-mounts-0.1.0.zip`).
 
 ---
@@ -87,7 +87,16 @@ Looking for heat-set insert holes, DIN 934/562 nut pockets & side slots, print o
 
 ---
 
-## Feedback & Licence
+## Feedback
 
-- Found a bug or want another connector/board preset? Open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-fdm-mounts/issues).
-- Dual-licensed under **MIT OR Apache-2.0** (`LICENSE-MIT`, `LICENSE-APACHE`).
+- Found a bug, missing a connector/board preset, or printed something with FDM Mounts & Hardware? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-fdm-mounts/issues).
+
+## Support
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00.svg?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/spookyger0)
+
+FDM Mounts & Hardware is free and open-source (`MIT OR Apache-2.0`). If it saves you time or helps with your 3D printing projects, you can optionally support its development on [Buy Me a Coffee](https://www.buymeacoffee.com/spookyger0).
+
+## Licence
+
+Dual-licensed under **MIT OR Apache-2.0** (`LICENSE-MIT`, `LICENSE-APACHE`).
