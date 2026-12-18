@@ -1,0 +1,14 @@
+{
+  "entry": "mount-pattern",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "fan-40",
+    "style": "clearance-hole",
+    "center_cutout": true,
+    "face": [{ "type": "face", "body": "Plate", "index": 0, "point": [150, 150, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "preset": "fan-40", "style": "clearance-hole", "holes": 4, "center_cutout_diameter": 37.0 } },
+    "model": { "body_count": 1 }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "entry": "magnet-pocket",
+  "design": "block.sc",
+  "params": {
+    "preset": "8x3",
+    "mode": "open",
+    "vent_hole": true,
+    "vent_depth": 10.0,
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "pockets": 1, "preset": "8x3", "mode": "open", "vent_hole": true } },
+    "model": { "body_count": 1 }
+  }
+}

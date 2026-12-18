@@ -1,0 +1,13 @@
+{
+  "entry": "bearing-seat",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "608",
+    "bore_depth": 10.0,
+    "faces": [{ "type": "face", "body": "Plate", "index": 0, "point": [150, 150, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "seats": 1, "preset": "608", "inner_diameter": 8.0, "bore_depth": 10.0 } },
+    "model": { "body_count": 1 }
+  }
+}

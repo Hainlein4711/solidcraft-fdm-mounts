@@ -1,0 +1,13 @@
+{
+  "entry": "zip-tie-anchor",
+  "design": "block.sc",
+  "params": {
+    "size": "3.6",
+    "mode": "raised",
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "anchors": 1, "size": "3.6", "mode": "raised" } },
+    "model": { "body_count": 1 }
+  }
+}

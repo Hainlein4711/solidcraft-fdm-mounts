@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "fdm-mounts",
+  "name": "FDM Mounts & Hardware",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "7 FDM 3D printing hardware & mounting tools: magnet pockets, keyhole slots, zip-tie anchors, board/fan/VESA mounts, dovetails, bearing seats & panel cutouts.",
+  "description": "README.md",
+  "category": "parts",
+  "tags": [
+    "3d-printing",
+    "fdm",
+    "magnet",
+    "keyhole",
+    "zip-tie",
+    "mount-pattern",
+    "dovetail",
+    "bearing",
+    "panel-cutout",
+    "hardware"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "fdm-mounts-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/magnet-pocket.png",
+      "role": "image"
+    },
+    {
+      "path": "images/keyhole-slot.png",
+      "role": "image"
+    },
+    {
+      "path": "images/zip-tie-anchor.png",
+      "role": "image"
+    },
+    {
+      "path": "images/mount-pattern.png",
+      "role": "image"
+    },
+    {
+      "path": "images/dovetail-joint.png",
+      "role": "image"
+    },
+    {
+      "path": "images/bearing-seat.png",
+      "role": "image"
+    },
+    {
+      "path": "images/panel-cutout.png",
+      "role": "image"
+    }
+  ]
+}

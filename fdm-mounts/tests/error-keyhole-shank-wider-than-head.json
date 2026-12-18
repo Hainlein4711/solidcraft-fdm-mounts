@@ -1,0 +1,12 @@
+{
+  "entry": "keyhole-slot",
+  "design": "block.sc",
+  "params": {
+    "size": "custom",
+    "head_diameter": 4.0,
+    "shank_diameter": 5.0,
+    "head_height": 2.0,
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": { "error": "invalid_input", "message": "wider than the shank" }
+}

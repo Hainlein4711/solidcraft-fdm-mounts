@@ -1,0 +1,13 @@
+{
+  "entry": "panel-cutout",
+  "design": "block.sc",
+  "params": {
+    "preset": "xt60",
+    "depth": 10.0,
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "cutouts": 1, "preset": "xt60", "depth": 10.0 } },
+    "model": { "body_count": 1 }
+  }
+}

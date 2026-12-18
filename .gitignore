@@ -1,0 +1,6 @@
+crate/target/
+fdm-mounts/fdm-mounts.wasm
+fdm-mounts.zip
+fdm-mounts-*.zip
+SHA256SUMS.txt
+out/

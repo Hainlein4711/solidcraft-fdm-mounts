@@ -1,0 +1,14 @@
+{
+  "entry": "clearance",
+  "design": "block.sc",
+  "params": {
+    "clearance": 0.25
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "clearance": 0.25
+      }
+    }
+  }
+}

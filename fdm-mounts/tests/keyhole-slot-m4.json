@@ -1,0 +1,14 @@
+{
+  "entry": "keyhole-slot",
+  "design": "big-plate.sc",
+  "params": {
+    "size": "M4",
+    "slot_length": 14.0,
+    "angle": 0,
+    "faces": [{ "type": "face", "body": "Plate", "index": 0, "point": [150, 150, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "keyholes": 1, "size": "M4", "slot_length": 14.0 } },
+    "model": { "body_count": 1 }
+  }
+}

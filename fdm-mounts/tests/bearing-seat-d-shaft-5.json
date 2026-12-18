@@ -1,0 +1,13 @@
+{
+  "entry": "bearing-seat",
+  "design": "block.sc",
+  "params": {
+    "preset": "d-shaft-5",
+    "shaft_depth": 10.0,
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "seats": 1, "preset": "d-shaft-5", "flat_height": 4.5, "shaft_depth": 10.0 } },
+    "model": { "body_count": 1 }
+  }
+}

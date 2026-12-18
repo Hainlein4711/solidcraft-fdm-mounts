@@ -1,0 +1,14 @@
+{
+  "entry": "magnet-pocket",
+  "design": "block.sc",
+  "params": {
+    "preset": "6x3",
+    "mode": "embedded",
+    "cover_thickness": 0.6,
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "pockets": 1, "preset": "6x3", "mode": "embedded", "cover_thickness": 0.6 } },
+    "model": { "body_count": 1 }
+  }
+}

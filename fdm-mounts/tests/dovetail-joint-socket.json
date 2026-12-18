@@ -1,0 +1,15 @@
+{
+  "entry": "dovetail-joint",
+  "design": "block.sc",
+  "params": {
+    "mode": "socket",
+    "neck_width": 8.0,
+    "depth": 4.0,
+    "length": 20.0,
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "dovetails": 1, "mode": "socket", "neck_width": 8.0, "depth": 4.0 } },
+    "model": { "body_count": 1 }
+  }
+}

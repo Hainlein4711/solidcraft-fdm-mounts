@@ -1,0 +1,13 @@
+{
+  "entry": "panel-cutout",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "kcd1",
+    "depth": 10.0,
+    "faces": [{ "type": "face", "body": "Plate", "index": 0, "point": [150, 150, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "cutouts": 1, "preset": "kcd1", "depth": 10.0 } },
+    "model": { "body_count": 1 }
+  }
+}

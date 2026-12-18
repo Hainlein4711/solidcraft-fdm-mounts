@@ -1,0 +1,1229 @@
+{
+  "id": "fdm-mounts",
+  "name": "FDM Mounts & Hardware",
+  "version": "0.1.0",
+  "description": "FDM 3D printing hardware & mounting helpers: magnet pockets, keyhole slots, zip-tie anchors, board/fan/VESA/NEMA mount patterns, dovetails, bearing seats & D-shafts, and panel cutouts. Companion to FDM Toolkit.",
+  "capabilities": [
+    "commands@0.2",
+    "user-storage@0.1",
+    "dialog@0.1"
+  ],
+  "runtime": {
+    "module": "fdm-mounts.wasm",
+    "commands": [
+      "model.faces",
+      "solid.hole",
+      "solid.cylinder",
+      "solid.cone",
+      "solid.extrude",
+      "solid.combine",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish"
+    ],
+    "entries": [
+      {
+        "name": "magnet-pocket",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one magnet pocket each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "preset": {
+              "type": "string",
+              "title": "Magnet preset",
+              "default": "6x3",
+              "oneOf": [
+                {
+                  "const": "6x2",
+                  "title": "Ø 6 × 2 mm"
+                },
+                {
+                  "const": "6x3",
+                  "title": "Ø 6 × 3 mm"
+                },
+                {
+                  "const": "8x2",
+                  "title": "Ø 8 × 2 mm"
+                },
+                {
+                  "const": "8x3",
+                  "title": "Ø 8 × 3 mm"
+                },
+                {
+                  "const": "10x2",
+                  "title": "Ø 10 × 2 mm"
+                },
+                {
+                  "const": "10x3",
+                  "title": "Ø 10 × 3 mm"
+                },
+                {
+                  "const": "12x3",
+                  "title": "Ø 12 × 3 mm"
+                },
+                {
+                  "const": "15x3",
+                  "title": "Ø 15 × 3 mm"
+                },
+                {
+                  "const": "10x5x2",
+                  "title": "Rect 10 × 5 × 2 mm"
+                },
+                {
+                  "const": "20x5x2",
+                  "title": "Rect 20 × 5 × 2 mm"
+                },
+                {
+                  "const": "custom-round",
+                  "title": "Custom round"
+                },
+                {
+                  "const": "custom-rect",
+                  "title": "Custom rectangle"
+                }
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "title": "Mode",
+              "default": "open",
+              "oneOf": [
+                {
+                  "const": "open",
+                  "title": "Open press-fit pocket"
+                },
+                {
+                  "const": "embedded",
+                  "title": "Embedded chamber (pause at layer)"
+                }
+              ]
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Diameter",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Width",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "length": {
+              "type": "number",
+              "title": "Length",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "extra_depth": {
+              "type": "number",
+              "title": "Extra depth",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            },
+            "chamfer": {
+              "type": "number",
+              "title": "Lead-in chamfer",
+              "default": 0.3,
+              "minimum": 0,
+              "maximum": 3,
+              "unit": "mm"
+            },
+            "cover_thickness": {
+              "type": "number",
+              "title": "Cover thickness",
+              "default": 0.6,
+              "minimum": 0.2,
+              "maximum": 5,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "vent_hole": {
+              "type": "boolean",
+              "title": "Vent / knock-out hole",
+              "default": false
+            },
+            "vent_depth": {
+              "type": "number",
+              "title": "Vent hole depth",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 200,
+              "unit": "mm"
+            }
+          },
+          "title": "Magnet pocket"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Magnet pocket"
+          }
+        ]
+      },
+      {
+        "name": "keyhole-slot",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Entry positions",
+              "description": "Points on flat back faces where the screw head enters.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Screw size",
+              "default": "M4",
+              "oneOf": [
+                {
+                  "const": "M3",
+                  "title": "M3 (head 6.0 / shank 3.4 mm)"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4 (head 8.0 / shank 4.5 mm)"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5 (head 10.0 / shank 5.5 mm)"
+                },
+                {
+                  "const": "M6",
+                  "title": "M6 (head 12.0 / shank 6.6 mm)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom size"
+                }
+              ]
+            },
+            "slot_length": {
+              "type": "number",
+              "title": "Slot length",
+              "default": 12,
+              "minimum": 4,
+              "maximum": 60,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Slide direction",
+              "default": 90,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "front_wall": {
+              "type": "number",
+              "title": "Front wall",
+              "default": 2.5,
+              "minimum": 1,
+              "maximum": 15,
+              "unit": "mm"
+            },
+            "head_diameter": {
+              "type": "number",
+              "title": "Head diameter",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 40,
+              "unit": "mm"
+            },
+            "shank_diameter": {
+              "type": "number",
+              "title": "Shank diameter",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 25,
+              "unit": "mm"
+            },
+            "head_height": {
+              "type": "number",
+              "title": "Head height",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "extra_depth": {
+              "type": "number",
+              "title": "Extra depth",
+              "default": 0.5,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            }
+          },
+          "title": "Keyhole slot"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Keyhole slot"
+          }
+        ]
+      },
+      {
+        "name": "zip-tie-anchor",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one zip-tie anchor each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Zip-tie width",
+              "default": "3.6",
+              "oneOf": [
+                {
+                  "const": "2.5",
+                  "title": "2.5 mm (mini)"
+                },
+                {
+                  "const": "3.6",
+                  "title": "3.6 mm (standard)"
+                },
+                {
+                  "const": "4.8",
+                  "title": "4.8 mm (heavy)"
+                },
+                {
+                  "const": "7.6",
+                  "title": "7.6 mm (extra heavy)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom size"
+                }
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "title": "Mode",
+              "default": "raised",
+              "oneOf": [
+                {
+                  "const": "raised",
+                  "title": "Raised saddle bridge"
+                },
+                {
+                  "const": "recessed",
+                  "title": "Recessed flush channel"
+                }
+              ]
+            },
+            "tie_width": {
+              "type": "number",
+              "title": "Tie width",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "tie_height": {
+              "type": "number",
+              "title": "Tie thickness",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "bridge_length": {
+              "type": "number",
+              "title": "Bridge length",
+              "default": 8,
+              "minimum": 3,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Bridge wall",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            }
+          },
+          "title": "Zip-tie anchor"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Zip-tie anchor"
+          }
+        ]
+      },
+      {
+        "name": "mount-pattern",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Center position",
+              "description": "One point on a flat face where the pattern is centered.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "preset": {
+              "type": "string",
+              "title": "Pattern preset",
+              "default": "rpi-full",
+              "oneOf": [
+                {
+                  "const": "rpi-full",
+                  "title": "Raspberry Pi 3/4/5 (58 × 49 mm, M2.5)"
+                },
+                {
+                  "const": "rpi-zero",
+                  "title": "Raspberry Pi Zero (58 × 23 mm, M2.5)"
+                },
+                {
+                  "const": "rpi-pico",
+                  "title": "Raspberry Pi Pico (47 × 11.4 mm, M2)"
+                },
+                {
+                  "const": "arduino-uno",
+                  "title": "Arduino Uno (4-hole, M3)"
+                },
+                {
+                  "const": "fan-40",
+                  "title": "40 mm Fan (32 × 32 mm, M3)"
+                },
+                {
+                  "const": "fan-60",
+                  "title": "60 mm Fan (50 × 50 mm, M4)"
+                },
+                {
+                  "const": "fan-80",
+                  "title": "80 mm Fan (71.5 × 71.5 mm, M4)"
+                },
+                {
+                  "const": "fan-120",
+                  "title": "120 mm Fan (105 × 105 mm, M4)"
+                },
+                {
+                  "const": "nema-17",
+                  "title": "NEMA 17 Stepper (31 × 31 mm, M3)"
+                },
+                {
+                  "const": "vesa-75",
+                  "title": "VESA 75 × 75 mm (M4)"
+                },
+                {
+                  "const": "vesa-100",
+                  "title": "VESA 100 × 100 mm (M4)"
+                },
+                {
+                  "const": "custom-grid",
+                  "title": "Custom rectangular grid"
+                }
+              ]
+            },
+            "style": {
+              "type": "string",
+              "title": "Hole / boss style",
+              "default": "insert-boss",
+              "oneOf": [
+                {
+                  "const": "insert-boss",
+                  "title": "Heat-set insert bosses"
+                },
+                {
+                  "const": "heat-set-hole",
+                  "title": "Heat-set insert holes"
+                },
+                {
+                  "const": "clearance-hole",
+                  "title": "Screw clearance holes"
+                }
+              ]
+            },
+            "size": {
+              "type": "string",
+              "title": "Thread override",
+              "default": "",
+              "oneOf": [
+                {
+                  "const": "",
+                  "title": "Preset default"
+                },
+                {
+                  "const": "M2",
+                  "title": "M2"
+                },
+                {
+                  "const": "M2.5",
+                  "title": "M2.5"
+                },
+                {
+                  "const": "M3",
+                  "title": "M3"
+                },
+                {
+                  "const": "M3.5",
+                  "title": "M3.5"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5"
+                },
+                {
+                  "const": "M6",
+                  "title": "M6"
+                },
+                {
+                  "const": "M8",
+                  "title": "M8"
+                }
+              ]
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "hole_depth": {
+              "type": "number",
+              "title": "Hole depth",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "boss_height": {
+              "type": "number",
+              "title": "Boss height",
+              "default": 6,
+              "minimum": 2,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Boss wall",
+              "default": 1.8,
+              "minimum": 0.8,
+              "maximum": 15,
+              "unit": "mm"
+            },
+            "base_chamfer": {
+              "type": "number",
+              "title": "Base flare",
+              "default": 0.8,
+              "minimum": 0,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "insert_length": {
+              "type": "number",
+              "title": "Insert length",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 60,
+              "unit": "mm"
+            },
+            "center_cutout": {
+              "type": "boolean",
+              "title": "Cut center opening (fans / NEMA 17)",
+              "default": false
+            },
+            "center_depth": {
+              "type": "number",
+              "title": "Center cutout depth",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "spacing_x": {
+              "type": "number",
+              "title": "Grid X spacing",
+              "default": 40,
+              "minimum": 4,
+              "maximum": 400,
+              "unit": "mm"
+            },
+            "spacing_y": {
+              "type": "number",
+              "title": "Grid Y spacing",
+              "default": 40,
+              "minimum": 4,
+              "maximum": 400,
+              "unit": "mm"
+            },
+            "count_x": {
+              "type": "integer",
+              "title": "Grid X count",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 8
+            },
+            "count_y": {
+              "type": "integer",
+              "title": "Grid Y count",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 8
+            }
+          },
+          "title": "Mount pattern"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Mount pattern"
+          }
+        ]
+      },
+      {
+        "name": "dovetail-joint",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one sliding dovetail joint each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "mode": {
+              "type": "string",
+              "title": "Part",
+              "default": "socket",
+              "oneOf": [
+                {
+                  "const": "socket",
+                  "title": "Socket (cutout)"
+                },
+                {
+                  "const": "pin",
+                  "title": "Pin (matching tongue with clearance)"
+                }
+              ]
+            },
+            "neck_width": {
+              "type": "number",
+              "title": "Neck width",
+              "default": 10,
+              "minimum": 3,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "depth": {
+              "type": "number",
+              "title": "Depth",
+              "default": 5,
+              "minimum": 1.5,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "taper_angle": {
+              "type": "number",
+              "title": "Taper angle",
+              "default": 15,
+              "minimum": 5,
+              "maximum": 35,
+              "unit": "deg"
+            },
+            "length": {
+              "type": "number",
+              "title": "Slide length",
+              "default": 20,
+              "minimum": 2,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Slide direction",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            }
+          },
+          "title": "Dovetail joint"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Dovetail joint"
+          }
+        ]
+      },
+      {
+        "name": "bearing-seat",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one bearing seat or D-shaft bore each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "preset": {
+              "type": "string",
+              "title": "Bearing / Shaft",
+              "default": "608",
+              "oneOf": [
+                {
+                  "const": "608",
+                  "title": "608 (22 × 8 × 7 mm)"
+                },
+                {
+                  "const": "6000",
+                  "title": "6000 (26 × 10 × 8 mm)"
+                },
+                {
+                  "const": "625",
+                  "title": "625 (16 × 5 × 5 mm)"
+                },
+                {
+                  "const": "624",
+                  "title": "624 (13 × 4 × 5 mm)"
+                },
+                {
+                  "const": "623",
+                  "title": "623 (10 × 3 × 4 mm)"
+                },
+                {
+                  "const": "MR105",
+                  "title": "MR105 (10 × 5 × 4 mm)"
+                },
+                {
+                  "const": "MR128",
+                  "title": "MR128 (12 × 8 × 3.5 mm)"
+                },
+                {
+                  "const": "6700",
+                  "title": "6700 (15 × 10 × 4 mm)"
+                },
+                {
+                  "const": "6800",
+                  "title": "6800 (19 × 10 × 5 mm)"
+                },
+                {
+                  "const": "LM8UU",
+                  "title": "LM8UU Linear (15 × 8 × 24 mm)"
+                },
+                {
+                  "const": "LM10UU",
+                  "title": "LM10UU Linear (19 × 10 × 29 mm)"
+                },
+                {
+                  "const": "custom-bearing",
+                  "title": "Custom bearing"
+                },
+                {
+                  "const": "d-shaft-5",
+                  "title": "D-shaft 5 mm (flat 4.5 mm)"
+                },
+                {
+                  "const": "d-shaft-6",
+                  "title": "D-shaft 6 mm (flat 5.5 mm)"
+                },
+                {
+                  "const": "d-shaft-8",
+                  "title": "D-shaft 8 mm (flat 7.5 mm)"
+                },
+                {
+                  "const": "custom-d-shaft",
+                  "title": "Custom D-shaft"
+                }
+              ]
+            },
+            "outer_diameter": {
+              "type": "number",
+              "title": "Outer / shaft Ø",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "inner_diameter": {
+              "type": "number",
+              "title": "Inner bore Ø",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Bearing width",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "extra_depth": {
+              "type": "number",
+              "title": "Extra seat depth",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "bore_depth": {
+              "type": "number",
+              "title": "Through bore depth",
+              "default": 12,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "inner_clearance": {
+              "type": "number",
+              "title": "Shoulder step",
+              "default": 1.5,
+              "minimum": 0.2,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "chamfer": {
+              "type": "number",
+              "title": "Lead-in chamfer",
+              "default": 0.4,
+              "minimum": 0,
+              "maximum": 3,
+              "unit": "mm"
+            },
+            "flat_height": {
+              "type": "number",
+              "title": "D-shaft flat height",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "shaft_depth": {
+              "type": "number",
+              "title": "D-shaft depth",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "D-flat angle",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            }
+          },
+          "title": "Bearing seat"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Bearing seat"
+          }
+        ]
+      },
+      {
+        "name": "panel-cutout",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat panel faces, one cutout each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "preset": {
+              "type": "string",
+              "title": "Connector / Switch",
+              "default": "kcd1",
+              "oneOf": [
+                {
+                  "const": "kcd1",
+                  "title": "KCD1 Rocker Switch (19.2 × 13 mm)"
+                },
+                {
+                  "const": "usb-c",
+                  "title": "USB-C Port (9.0 × 3.2 mm)"
+                },
+                {
+                  "const": "usb-a",
+                  "title": "USB-A Port (14.5 × 7.0 mm)"
+                },
+                {
+                  "const": "micro-usb",
+                  "title": "Micro-USB Port (8.0 × 3.0 mm)"
+                },
+                {
+                  "const": "rj45",
+                  "title": "RJ45 Ethernet (16.0 × 13.5 mm)"
+                },
+                {
+                  "const": "xt60",
+                  "title": "XT60 Polarized (15.8 × 8.1 mm)"
+                },
+                {
+                  "const": "dc-5521",
+                  "title": "DC Barrel 5.5×2.1 (Ø 11.0 mm)"
+                },
+                {
+                  "const": "pg7",
+                  "title": "PG7 Cable Gland (Ø 12.5 mm)"
+                },
+                {
+                  "const": "pg9",
+                  "title": "PG9 Cable Gland (Ø 15.2 mm)"
+                },
+                {
+                  "const": "m12",
+                  "title": "M12 Panel / Gland (Ø 12.0 mm)"
+                },
+                {
+                  "const": "gx16",
+                  "title": "GX16 Aviation (Ø 16.0 mm)"
+                },
+                {
+                  "const": "oled-096",
+                  "title": "0.96\" OLED Window (26 × 14 mm)"
+                },
+                {
+                  "const": "lcd-1602",
+                  "title": "16×2 LCD Window (72 × 25 mm)"
+                },
+                {
+                  "const": "custom-rect",
+                  "title": "Custom rectangle"
+                },
+                {
+                  "const": "custom-round",
+                  "title": "Custom round"
+                }
+              ]
+            },
+            "depth": {
+              "type": "number",
+              "title": "Cut depth",
+              "default": 5,
+              "minimum": 0.5,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Width",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "unit": "mm"
+            },
+            "height": {
+              "type": "number",
+              "title": "Height",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "unit": "mm"
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Diameter",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            },
+            "mounting_holes": {
+              "type": "boolean",
+              "title": "Add display mounting holes",
+              "default": false
+            }
+          },
+          "title": "Panel cutout"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Panel cutout"
+          }
+        ]
+      },
+      {
+        "name": "clearance",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Default fit clearance",
+          "x-solidcraft-preview": false,
+          "properties": {
+            "clearance": {
+              "type": "number",
+              "title": "Clearance",
+              "description": "Default per-side fit clearance in mm used by magnet, keyhole, zip-tie, dovetail, bearing and cutout tools when not overridden.",
+              "default": 0.2,
+              "minimum": 0.0,
+              "maximum": 2.0,
+              "x-solidcraft-unit": "length"
+            },
+            "reset": {
+              "type": "boolean",
+              "title": "Reset to built-in defaults",
+              "default": false
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Default clearance"
+          }
+        ]
+      },
+      {
+        "name": "language",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Plugin language",
+          "x-solidcraft-preview": false,
+          "properties": {
+            "language": {
+              "type": "string",
+              "title": "Language",
+              "default": "en",
+              "description": "Language of the plugin's messages, hints and panel values. SolidCraft does not tell plugins its own language, and dialog titles and labels stay English.",
+              "oneOf": [
+                {
+                  "const": "en",
+                  "title": "English"
+                },
+                {
+                  "const": "de",
+                  "title": "Deutsch"
+                }
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Plugin language"
+          }
+        ]
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-fdm-mounts"
+  }
+}
