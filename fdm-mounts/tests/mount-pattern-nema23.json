@@ -1,0 +1,14 @@
+{
+  "entry": "mount-pattern",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "nema-23",
+    "style": "clearance-hole",
+    "center_cutout": true,
+    "face": [{ "type": "face", "body": "Plate", "index": 0, "point": [150, 150, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "preset": "nema-23", "holes": 4 } },
+    "model": { "body_count": 1 }
+  }
+}

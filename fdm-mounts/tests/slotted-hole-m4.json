@@ -1,0 +1,15 @@
+{
+  "entry": "slotted-hole",
+  "design": "block.sc",
+  "params": {
+    "size": "M4",
+    "slot_length": 10.0,
+    "depth": 10.0,
+    "counterbore": true,
+    "faces": [{ "type": "face", "body": "Block", "index": 0, "point": [10, 10, 10] }]
+  },
+  "expect": {
+    "reply": { "result": { "count": 1, "size": "M4", "counterbore": true } },
+    "model": { "body_count": 1 }
+  }
+}

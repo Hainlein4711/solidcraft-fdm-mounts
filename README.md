@@ -27,7 +27,9 @@ Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **7 print-ready har
 | `mount-pattern` | **Mount pattern** | Standard board, fan, motor & VESA hole/boss grids (+ optional fan cutout) | `rpi-full`, `rpi-zero`, `rpi-pico`, `arduino-uno`, `fan-40/60/80/120`, `nema-17`, `vesa-75/100`, `custom-grid` |
 | `dovetail-joint` | **Dovetail joint** | Sliding dovetail sockets & pins with perpendicular flank clearance | `socket`, `pin` |
 | `bearing-seat` | **Bearing seat** | Stepped radial/linear bearing seats with relief shoulder, or D-shaft bores | `608`, `6000`, `625`..`623`, `MR105`, `MR128`, `6700`, `6800`, `LM8UU`, `LM10UU`, `d-shaft-5/6/8`, `custom-*` |
-| `panel-cutout` | **Panel cutout** | Enclosure cutouts for switches, power, USB & displays (+ mounting holes) | `kcd1`, `usb-c`, `usb-a`, `micro-usb`, `rj45`, `xt60`, `dc-5521`, `pg7`, `pg9`, `m12`, `gx16`, `oled-096`, `lcd-1602`, `custom-*` |
+| `panel-cutout` | **Panel cutout** | Enclosure cutouts for switches, power, USB & displays (+ mounting holes) | `kcd1`, `iec-c14`, `usb-c`, `usb-a`, `micro-usb`, `hdmi`, `rj45`, `keystone`, `xt60`, `xt30`, `dc-5521`, `toggle-6mm`, `banana-4mm`, `pg7`/`pg9`/`m12`/`gx16`, `oled-096`, `lcd-1602`, `custom-*` |
+| `slotted-hole` | **Slotted hole** | Adjustable mounting slots with optional stepped head counterbore | `M2`–`M8`, `custom` |
+| `pcb-snap-clip` | **PCB snap clip** | Screwless snap-in PCB retention clips with 45° catch hook | `0.8`–`4.0 mm` PCB |
 | `clearance` | **Default clearance** | Saves or resets your default per-side clearance in user storage | Default `0.2 mm` |
 | `language` | **Plugin language** | Switches runtime messages & hints between English and German | `en`, `de` |
 

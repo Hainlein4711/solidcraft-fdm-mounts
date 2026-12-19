@@ -134,6 +134,13 @@ const DE: &[(&str, &str)] = &[
     ("a custom rectangular cutout needs a width above 0", "ein eigener rechteckiger Ausschnitt braucht eine Breite über 0"),
     ("a custom rectangular cutout needs a height above 0", "ein eigener rechteckiger Ausschnitt braucht eine Höhe über 0"),
     ("at most 64 cutouts at once", "höchstens 64 Ausschnitte auf einmal"),
+    ("at most 64 slots at once", "höchstens 64 Langlöcher auf einmal"),
+    ("a custom slot needs a width above 0", "ein eigenes Langloch braucht eine Breite über 0"),
+    ("unknown screw size", "unbekannte Schraubengröße"),
+    ("must be less than total depth minus 0.5 mm", "muss kleiner sein als die Gesamttiefe minus 0,5 mm"),
+    ("Slotted hole {0} × {1} mm ({2}×).", "Langloch {0} × {1} mm ({2}×)."),
+    ("at most 64 PCB clips at once", "höchstens 64 Platinen-Clips auf einmal"),
+    ("PCB snap clip for {0} mm board ({1}×).", "Platinen-Schnappclip für {0}-mm-Platine ({1}×)."),
 ];
 
 #[cfg(test)]

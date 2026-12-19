@@ -98,6 +98,7 @@ fn preset_spec(preset: &str) -> Option<PresetSpec> {
         "rpi-full" => spec(rect_4(58.0, 49.0), "M2.5", None),
         "rpi-zero" => spec(rect_4(58.0, 23.0), "M2.5", None),
         "rpi-pico" => spec(rect_4(47.0, 11.4), "M2", None),
+        "esp32-devkit" => spec(rect_4(46.0, 23.0), "M2.5", None),
         "arduino-uno" => {
             // Standard Arduino Uno mounting holes centered around their bounding midpoint.
             let raw = [[14.0, 2.5], [66.1, 7.6], [66.1, 35.6], [15.2, 50.8]];
@@ -109,11 +110,24 @@ fn preset_spec(preset: &str) -> Option<PresetSpec> {
                 .collect();
             spec(pts, "M3", None)
         }
+        "arduino-mega" => {
+            // Arduino Mega 2560 main 4 corner mounting holes centered around their bounding midpoint.
+            let raw = [[14.0, 2.5], [96.5, 2.5], [90.2, 50.8], [15.2, 50.8]];
+            let cx = (14.0 + 96.5) / 2.0;
+            let cy = (2.5 + 50.8) / 2.0;
+            let pts = raw
+                .iter()
+                .map(|[x, y]| [round(x - cx), round(y - cy)])
+                .collect();
+            spec(pts, "M3", None)
+        }
         "fan-40" => spec(rect_4(32.0, 32.0), "M3", Some(37.0)),
         "fan-60" => spec(rect_4(50.0, 50.0), "M4", Some(57.0)),
         "fan-80" => spec(rect_4(71.5, 71.5), "M4", Some(77.0)),
+        "fan-92" => spec(rect_4(82.5, 82.5), "M4", Some(88.0)),
         "fan-120" => spec(rect_4(105.0, 105.0), "M4", Some(116.0)),
         "nema-17" => spec(rect_4(31.0, 31.0), "M3", Some(22.5)),
+        "nema-23" => spec(rect_4(47.14, 47.14), "M5", Some(38.5)),
         "vesa-75" => spec(rect_4(75.0, 75.0), "M4", None),
         "vesa-100" => spec(rect_4(100.0, 100.0), "M4", None),
         _ => return None,

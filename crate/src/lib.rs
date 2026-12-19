@@ -24,6 +24,8 @@ mod label;
 mod magnet;
 mod mount;
 mod nut;
+mod pcb_clip;
+mod slot;
 mod ziptie;
 
 #[cfg(target_arch = "wasm32")]
@@ -48,6 +50,8 @@ mod component {
     use crate::magnet;
     use crate::mount;
     use crate::nut;
+    use crate::pcb_clip;
+    use crate::slot;
     use crate::ziptie;
 
     const CLEARANCE_KEY: &str = "clearance";
@@ -68,6 +72,8 @@ mod component {
                 "dovetail-joint" => dovetail_joint(&params),
                 "bearing-seat" => bearing_seat(&params),
                 "panel-cutout" => panel_cutout(&params),
+                "slotted-hole" => slotted_hole(&params),
+                "pcb-snap-clip" => pcb_snap_clip(&params),
                 "clearance" => set_clearance(&params),
                 "language" => language(&params),
                 _ => Err(invalid(
@@ -538,6 +544,80 @@ mod component {
             }
         }
         Ok(cutout::reply(&r).to_string())
+    }
+
+    fn slotted_hole(params: &Value) -> Result<String, PluginError> {
+        let saved = clearance::active(&stored_clearance()?);
+        let r = slot::request(params, saved).map_err(from_plan)?;
+        for pick in &r.picks {
+            let (n, x, y) = flat_face_frame(&pick.body, pick.index, "faces")?;
+            let (u, v) = slot::rotate_frame(x, y, r.angle);
+            for call in slot::end_cylinder_calls(pick, n, u, r.slot_length, r.eff_width(), r.depth) {
+                commands::run("solid.cylinder", &call.to_string())?;
+            }
+            let sketch = parse(&commands::run(
+                "sketch.create",
+                &slot::bridge_sketch_call(pick, u, v).to_string(),
+            )?)?;
+            let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
+            commands::run(
+                "sketch.line",
+                &slot::bridge_line_call(r.slot_length, r.eff_width(), &id).to_string(),
+            )?;
+            commands::run("sketch.finish", "{}")?;
+            commands::run(
+                "solid.extrude",
+                &slot::bridge_extrude_call(&pick.body, r.depth, &id).to_string(),
+            )?;
+            if r.counterbore {
+                for call in slot::end_cylinder_calls(
+                    pick,
+                    n,
+                    u,
+                    r.slot_length,
+                    r.eff_head_width(),
+                    r.head_depth,
+                ) {
+                    commands::run("solid.cylinder", &call.to_string())?;
+                }
+                let csk_sk = parse(&commands::run(
+                    "sketch.create",
+                    &slot::bridge_sketch_call(pick, u, v).to_string(),
+                )?)?;
+                let csk_id = csk_sk.get("sketch").cloned().unwrap_or(Value::Null);
+                commands::run(
+                    "sketch.line",
+                    &slot::bridge_line_call(r.slot_length, r.eff_head_width(), &csk_id).to_string(),
+                )?;
+                commands::run("sketch.finish", "{}")?;
+                commands::run(
+                    "solid.extrude",
+                    &slot::bridge_extrude_call(&pick.body, r.head_depth, &csk_id).to_string(),
+                )?;
+            }
+        }
+        Ok(slot::reply(&r).to_string())
+    }
+
+    fn pcb_snap_clip(params: &Value) -> Result<String, PluginError> {
+        let saved = clearance::active(&stored_clearance()?);
+        let r = pcb_clip::request(params, saved).map_err(from_plan)?;
+        for pick in &r.picks {
+            let (n, x, y) = flat_face_frame(&pick.body, pick.index, "faces")?;
+            let (u, v) = pcb_clip::rotate_frame(x, y, r.angle);
+            let sketch = parse(&commands::run(
+                "sketch.create",
+                &pcb_clip::clip_sketch_call(&r, pick, n, u, v).to_string(),
+            )?)?;
+            let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
+            commands::run("sketch.line", &pcb_clip::clip_line_call(&r, &id).to_string())?;
+            commands::run("sketch.finish", "{}")?;
+            commands::run(
+                "solid.extrude",
+                &pcb_clip::clip_extrude_call(&r, &pick.body, &id).to_string(),
+            )?;
+        }
+        Ok(pcb_clip::reply(&r).to_string())
     }
 
     fn set_clearance(params: &Value) -> Result<String, PluginError> {

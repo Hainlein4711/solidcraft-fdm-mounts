@@ -1,8 +1,8 @@
 {
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
-  "version": "0.1.0",
-  "description": "FDM 3D printing hardware & mounting helpers: magnet pockets, keyhole slots, zip-tie anchors, board/fan/VESA/NEMA mount patterns, dovetails, bearing seats & D-shafts, and panel cutouts. Companion to FDM Toolkit.",
+  "version": "0.2.0",
+  "description": "9 FDM hardware & mounting helpers: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-tie anchors, board/fan/VESA/NEMA mounts, dovetails, bearings & cutouts.",
   "capabilities": [
     "commands@0.2",
     "user-storage@0.1",
@@ -505,8 +505,16 @@
                   "title": "Raspberry Pi Pico (47 × 11.4 mm, M2)"
                 },
                 {
+                  "const": "esp32-devkit",
+                  "title": "ESP32 DevKit (46 × 23 mm, M2.5)"
+                },
+                {
                   "const": "arduino-uno",
                   "title": "Arduino Uno (4-hole, M3)"
+                },
+                {
+                  "const": "arduino-mega",
+                  "title": "Arduino Mega 2560 (4-hole, M3)"
                 },
                 {
                   "const": "fan-40",
@@ -521,12 +529,20 @@
                   "title": "80 mm Fan (71.5 × 71.5 mm, M4)"
                 },
                 {
+                  "const": "fan-92",
+                  "title": "92 mm Fan (82.5 × 82.5 mm, M4)"
+                },
+                {
                   "const": "fan-120",
                   "title": "120 mm Fan (105 × 105 mm, M4)"
                 },
                 {
                   "const": "nema-17",
                   "title": "NEMA 17 Stepper (31 × 31 mm, M3)"
+                },
+                {
+                  "const": "nema-23",
+                  "title": "NEMA 23 Stepper (47.14 × 47.14 mm, M5)"
                 },
                 {
                   "const": "vesa-75",
@@ -1032,6 +1048,10 @@
                   "title": "KCD1 Rocker Switch (19.2 × 13 mm)"
                 },
                 {
+                  "const": "iec-c14",
+                  "title": "IEC C14 Power Inlet (27.5 × 20 mm + M3)"
+                },
+                {
                   "const": "usb-c",
                   "title": "USB-C Port (9.0 × 3.2 mm)"
                 },
@@ -1044,16 +1064,36 @@
                   "title": "Micro-USB Port (8.0 × 3.0 mm)"
                 },
                 {
+                  "const": "hdmi",
+                  "title": "HDMI Port (15.0 × 5.5 mm)"
+                },
+                {
                   "const": "rj45",
                   "title": "RJ45 Ethernet (16.0 × 13.5 mm)"
+                },
+                {
+                  "const": "keystone",
+                  "title": "Keystone Jack (14.7 × 19.3 mm)"
                 },
                 {
                   "const": "xt60",
                   "title": "XT60 Polarized (15.8 × 8.1 mm)"
                 },
                 {
+                  "const": "xt30",
+                  "title": "XT30 Polarized (10.5 × 5.4 mm)"
+                },
+                {
                   "const": "dc-5521",
                   "title": "DC Barrel 5.5×2.1 (Ø 11.0 mm)"
+                },
+                {
+                  "const": "toggle-6mm",
+                  "title": "6 mm Toggle Switch (Ø 6.3 mm)"
+                },
+                {
+                  "const": "banana-4mm",
+                  "title": "4 mm Banana Jack (Ø 8.0 mm)"
                 },
                 {
                   "const": "pg7",
@@ -1085,7 +1125,7 @@
                 },
                 {
                   "const": "custom-round",
-                  "title": "Custom round"
+                  "title": "Custom circle"
                 }
               ]
             },
@@ -1150,6 +1190,213 @@
             "kind": "ribbon",
             "name": "Model",
             "label": "Panel cutout"
+          }
+        ]
+      },
+      {
+        "name": "slotted-hole",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Slotted hole",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one adjustable mounting slot each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Screw size",
+              "default": "M4",
+              "oneOf": [
+                {
+                  "const": "M2",
+                  "title": "M2 (2.2 mm)"
+                },
+                {
+                  "const": "M2.5",
+                  "title": "M2.5 (2.7 mm)"
+                },
+                {
+                  "const": "M3",
+                  "title": "M3 (3.2 mm)"
+                },
+                {
+                  "const": "M3.5",
+                  "title": "M3.5 (3.7 mm)"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4 (4.3 mm)"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5 (5.3 mm)"
+                },
+                {
+                  "const": "M6",
+                  "title": "M6 (6.4 mm)"
+                },
+                {
+                  "const": "M8",
+                  "title": "M8 (8.4 mm)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom width"
+                }
+              ]
+            },
+            "width": {
+              "type": "number",
+              "title": "Custom width (mm, 0 = preset)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 40.0
+            },
+            "slot_length": {
+              "type": "number",
+              "title": "Center-to-center travel (mm)",
+              "default": 10.0,
+              "minimum": 2.0,
+              "maximum": 80.0
+            },
+            "depth": {
+              "type": "number",
+              "title": "Slot depth (mm)",
+              "default": 10.0,
+              "minimum": 1.0,
+              "maximum": 100.0
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation angle (°)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 360.0
+            },
+            "counterbore": {
+              "type": "boolean",
+              "title": "Stepped head counterbore slot",
+              "default": false
+            },
+            "head_depth": {
+              "type": "number",
+              "title": "Counterbore depth (mm)",
+              "default": 3.2,
+              "minimum": 1.0,
+              "maximum": 30.0
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance per side (mm, 0 = saved)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 2.0
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Slotted hole"
+          }
+        ]
+      },
+      {
+        "name": "pcb-snap-clip",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "PCB snap clip",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one screwless PCB snap-in clip each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "pcb_thickness": {
+              "type": "number",
+              "title": "PCB thickness (mm)",
+              "default": 1.6,
+              "minimum": 0.8,
+              "maximum": 4.0
+            },
+            "standoff_height": {
+              "type": "number",
+              "title": "Standoff height (mm)",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 30.0
+            },
+            "clip_width": {
+              "type": "number",
+              "title": "Clip width (mm)",
+              "default": 6.0,
+              "minimum": 3.0,
+              "maximum": 20.0
+            },
+            "arm_thickness": {
+              "type": "number",
+              "title": "Arm thickness (mm)",
+              "default": 1.8,
+              "minimum": 1.0,
+              "maximum": 4.0
+            },
+            "hook_overhang": {
+              "type": "number",
+              "title": "Hook overhang (mm)",
+              "default": 1.4,
+              "minimum": 0.6,
+              "maximum": 4.0
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation angle (°)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 360.0
+            },
+            "clearance": {
+              "type": "number",
+              "title": "PCB fit clearance (mm, 0 = saved)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 1.5
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "PCB snap clip"
           }
         ]
       },
