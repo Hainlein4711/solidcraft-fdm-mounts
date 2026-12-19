@@ -80,6 +80,16 @@ Creates mating sliding dovetail `socket` cuts or `pin` joins along any flat face
 
 Cuts enclosure openings with saved clearance: `kcd1` rocker switch, `usb-c` (stadium profile), `usb-a`, `micro-usb`, `rj45`, `xt60` (polarized beveled), `dc-5521`, `pg7`/`pg9`/`m12`/`gx16` round glands, `oled-096` (with optional M2 holes), `lcd-1602` (with optional M2.5 holes), `custom-rect`, `custom-round`.
 
+### 8. Slotted Hole (`slotted-hole`)
+![Slotted hole](images/slotted-hole.png)
+
+Cuts adjustable mounting slots (`M2`–`M8` or `custom`) on flat faces with optional stepped screw-head counterbore.
+
+### 9. PCB Snap Clip (`pcb-snap-clip`)
+![PCB snap clip](images/pcb-snap-clip.png)
+
+Places screwless snap-in PCB retention clips with a 45° catch hook and configurable standoff height (`0.8`–`4.0 mm` PCB thickness).
+
 ---
 
 ## Companion Plugin

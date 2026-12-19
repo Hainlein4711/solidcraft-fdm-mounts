@@ -58,6 +58,14 @@
     {
       "path": "images/panel-cutout.png",
       "role": "image"
+    },
+    {
+      "path": "images/slotted-hole.png",
+      "role": "image"
+    },
+    {
+      "path": "images/pcb-snap-clip.png",
+      "role": "image"
     }
   ]
 }
