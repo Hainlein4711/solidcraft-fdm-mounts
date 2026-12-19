@@ -100,6 +100,10 @@ const DE: &[(&str, &str)] = &[
     ("must be `en` or `de`", "muss `en` oder `de` sein"),
     ("Saved default clearance: {0} mm", "Gespeichertes Standardspiel: {0} mm"),
     ("Saved default: {0} mm", "Gespeicherter Standard: {0} mm"),
+    (
+        "From FDM Toolkit's tolerance test: enter half of its saved clearance, which is the difference in diameter.",
+        "Aus dem Toleranztest des FDM Toolkit: die Hälfte des dort gespeicherten Spiels eintragen, denn das ist der Unterschied im Durchmesser.",
+    ),
     ("unknown preset `{0}`", "unbekannte Vorgabe `{0}`"),
     ("must be `open` or `embedded`", "muss `open` oder `embedded` sein"),
     ("a custom magnet needs a thickness above 0", "ein eigener Magnet braucht eine Dicke über 0"),

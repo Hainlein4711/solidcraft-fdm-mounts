@@ -3,7 +3,7 @@
 use serde_json::{Value, json};
 
 use crate::heat_set::{PlanError, field};
-use crate::i18n::{decimal, tf};
+use crate::i18n::{decimal, t, tf};
 
 const CLEARANCE_RANGE: (f64, f64) = (0.0, 2.0);
 
@@ -51,19 +51,27 @@ pub fn save(params: &Value) -> Result<(Option<Value>, Value), PlanError> {
     Ok((Some(next), reply))
 }
 
+/// The `clearance` entry's dialog patch: the saved value as default, or a hint on taking it from
+/// FDM Toolkit's tolerance test. Keys are the entry's field names (SolidCraft ignores a reply
+/// with any other key, such as a `fields` wrapper).
 pub fn dialog_patch(stored: &Value) -> Value {
     match active(stored) {
         Some(c) => json!({
-            "fields": {
-                "clearance": {
-                    "default": c,
-                    "hint": tf("Saved default: {0} mm", &[&decimal(c, 3)]),
-                }
+            "clearance": {
+                "default": c,
+                "hint": tf("Saved default: {0} mm", &[&decimal(c, 3)]),
             }
         }),
-        None => json!({}),
+        None => json!({
+            "clearance": { "hint": t(TOOLKIT_HINT) }
+        }),
     }
 }
+
+/// FDM Toolkit's tolerance test saves the difference in diameter between hole and pin; this
+/// plugin's clearance is per side, so it is half of that.
+pub const TOOLKIT_HINT: &str =
+    "From FDM Toolkit's tolerance test: enter half of its saved clearance, which is the difference in diameter.";
 
 #[cfg(test)]
 mod tests {
@@ -75,8 +83,18 @@ mod tests {
         let stored = stored.expect("stored");
         assert_eq!(active(&stored), Some(0.25));
         assert_eq!(reply["clearance"], json!(0.25));
+        // A dialog hook's reply maps the entry's own field names to patches; a `fields` wrapper
+        // is the importer file-hook format and makes SolidCraft ignore the whole reply.
         let patch = dialog_patch(&stored);
-        assert_eq!(patch["fields"]["clearance"]["default"], json!(0.25));
+        assert_eq!(patch["clearance"]["default"], json!(0.25));
+        assert!(patch.get("fields").is_none());
+        // Nothing saved yet: the hint says how to take the value from FDM Toolkit's tolerance
+        // test, which saves the difference in diameter, not the clearance per side.
+        let hint = dialog_patch(&json!({}))["clearance"]["hint"].clone();
+        assert!(
+            hint.as_str().is_some_and(|h| h.contains("half")),
+            "{hint}"
+        );
         let (cleared, reset_reply) = save(&json!({ "reset": true })).expect("reset");
         assert!(cleared.is_none());
         assert_eq!(reset_reply["reset"], json!(true));

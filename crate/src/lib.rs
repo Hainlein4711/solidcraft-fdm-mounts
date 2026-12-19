@@ -89,11 +89,10 @@ mod component {
             use_stored_language();
             let patch = match entry.as_str() {
                 "clearance" => clearance::dialog_patch(&stored_clearance()?),
+                // Field names at the top level, as SolidCraft's dialog hooks expect.
                 "language" => json!({
-                    "fields": {
-                        "language": {
-                            "default": i18n::current().code()
-                        }
+                    "language": {
+                        "default": i18n::current().code()
                     }
                 }),
                 _ => json!({}),

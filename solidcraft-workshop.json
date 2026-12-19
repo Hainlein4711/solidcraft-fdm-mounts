@@ -3,7 +3,7 @@
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
   "summary": "9 FDM 3D printing hardware tools: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-ties, board/fan/VESA mounts, dovetails, bearings & cutouts.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "fdm-mounts-0.2.0.zip",
+      "asset": "fdm-mounts-0.3.0.zip",
       "role": "package"
     },
     {

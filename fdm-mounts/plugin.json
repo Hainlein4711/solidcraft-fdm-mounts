@@ -1,7 +1,7 @@
 {
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "9 FDM hardware & mounting helpers: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-tie anchors, board/fan/VESA/NEMA mounts, dovetails, bearings & cutouts.",
   "capabilities": [
     "commands@0.2",
@@ -1412,7 +1412,7 @@
             "clearance": {
               "type": "number",
               "title": "Clearance",
-              "description": "Default per-side fit clearance in mm used by magnet, keyhole, zip-tie, dovetail, bearing and cutout tools when not overridden.",
+              "description": "Default per-side fit clearance in mm used by the tools of this plugin when not overridden. FDM Toolkit's tolerance test saves the difference in diameter: enter half of that value here.",
               "default": 0.2,
               "minimum": 0.0,
               "maximum": 2.0,
@@ -1467,6 +1467,12 @@
             "label": "Plugin language"
           }
         ]
+      }
+    ],
+    "ribbon_groups": [
+      {
+        "label": "FDM Mounts",
+        "entries": ["magnet-pocket", "keyhole-slot", "slotted-hole", "zip-tie-anchor", "mount-pattern", "panel-cutout", "bearing-seat", "pcb-snap-clip", "dovetail-joint", "clearance", "language"]
       }
     ]
   },

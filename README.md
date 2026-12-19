@@ -2,10 +2,10 @@
 
 ![FDM Mounts & Hardware for SolidCraft](images/workshop-card.png)
 
-Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **7 print-ready hardware & mounting tools** for FDM 3D printing — built as the companion plugin to **[FDM Toolkit](https://github.com/Hainlein4711/solidcraft-fdm-toolkit)**.
+Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **9 print-ready hardware & mounting tools** for FDM 3D printing — built as the companion plugin to **[FDM Toolkit](https://github.com/Hainlein4711/solidcraft-fdm-toolkit)**.
 
-- **One-click Ribbon tools** in the **Model** tab: magnet pockets, keyhole slots, zip-tie anchors, PCB/fan/NEMA/VESA mount patterns, sliding dovetails, bearing seats & D-shafts, and connector panel cutouts.
-- **Persistent fit clearance**: set your printer's per-side fit clearance once via **Default clearance** and reuse it across all hardware tools (or override per feature).
+- **One ribbon drop-down**, **FDM Mounts** in the **Model** tab: magnet pockets, keyhole and slotted holes, zip-tie anchors, PCB/fan/NEMA/VESA mount patterns, PCB snap clips, sliding dovetails, bearing seats & D-shafts, and connector panel cutouts.
+- **Persistent fit clearance**: set your printer's per-side fit clearance once via **Default fit clearance** and reuse it across all hardware tools (or override per feature). Calibrated with FDM Toolkit's tolerance test? Enter half of its saved value: the Toolkit saves the difference in diameter.
 - **Bilingual**: English (default) and German (`Plugin language`), matching *FDM Toolkit*.
 
 ---
@@ -19,7 +19,7 @@ Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **7 print-ready har
 
 ## Tools at a Glance
 
-| Tool | Ribbon Label | What it creates | Presets / Modes |
+| Tool | In the FDM Mounts drop-down | What it creates | Presets / Modes |
 |---|---|---|---|
 | `magnet-pocket` | **Magnet pocket** | Open press-fit or embedded neodymium magnet pockets + optional vent hole | `6x2`..`15x3`, `10x5x2`, `20x5x2`, `custom` / `open`, `embedded` |
 | `keyhole-slot` | **Keyhole slot** | Stepped screw-head & shank keyhole slots for wall mounting | `M3`–`M6`, `custom` |
@@ -30,7 +30,7 @@ Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **7 print-ready har
 | `panel-cutout` | **Panel cutout** | Enclosure cutouts for switches, power, USB & displays (+ mounting holes) | `kcd1`, `iec-c14`, `usb-c`, `usb-a`, `micro-usb`, `hdmi`, `rj45`, `keystone`, `xt60`, `xt30`, `dc-5521`, `toggle-6mm`, `banana-4mm`, `pg7`/`pg9`/`m12`/`gx16`, `oled-096`, `lcd-1602`, `custom-*` |
 | `slotted-hole` | **Slotted hole** | Adjustable mounting slots with optional stepped head counterbore | `M2`–`M8`, `custom` |
 | `pcb-snap-clip` | **PCB snap clip** | Screwless snap-in PCB retention clips with 45° catch hook | `0.8`–`4.0 mm` PCB |
-| `clearance` | **Default clearance** | Saves or resets your default per-side clearance in user storage | Default `0.2 mm` |
+| `clearance` | **Default fit clearance** | Saves or resets your default per-side clearance in user storage | Default `0.2 mm` |
 | `language` | **Plugin language** | Switches runtime messages & hints between English and German | `en`, `de` |
 
 ---
