@@ -19,6 +19,16 @@ pub(crate) fn round(x: f64) -> f64 {
     if r == 0.0 { 0.0 } else { r }
 }
 
+/// A feature name that tells the picked points apart: SolidCraft refuses a second feature
+/// with a name the design already holds, so a name used once per pick carries the point.
+pub(crate) fn pick_name(base: &str, pick: &Pick) -> String {
+    let [x, y, z] = pick.point.map(|v| {
+        let r = (v * 100.0).round() / 100.0;
+        if r == 0.0 { 0.0 } else { r }
+    });
+    format!("{base} at {x}, {y}, {z}")
+}
+
 pub(crate) fn parse_picks(params: &Value, max_err: &'static str) -> Result<Vec<Pick>, PlanError> {
     let faces = params
         .get("faces")

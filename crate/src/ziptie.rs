@@ -114,7 +114,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
     } else if let Some((_, w, _)) = table {
         *w
     } else {
-        return Err(field("tie_width", "a custom size needs a tie width above 0"));
+        return Err(field(
+            "tie_width",
+            "a custom size needs a tie width above 0",
+        ));
     };
     let h_in = number(params, "tie_height", 0.0, HEIGHT_RANGE)?;
     let tie_height = if h_in > 0.0 {
@@ -122,7 +125,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
     } else if let Some((_, _, h)) = table {
         *h
     } else {
-        return Err(field("tie_height", "a custom size needs a tie height above 0"));
+        return Err(field(
+            "tie_height",
+            "a custom size needs a tie height above 0",
+        ));
     };
     let bridge_length = number(params, "bridge_length", 8.0, BRIDGE_RANGE)?;
     let wall = number(params, "wall", 2.0, WALL_RANGE)?;
@@ -293,15 +299,30 @@ mod tests {
         assert_eq!(r.mode, Mode::Raised);
         assert_eq!(r.tunnel_width(), 4.0);
         assert_eq!(r.tunnel_height(), 1.7);
-        let sk = raised_sketch_call(&r.picks[0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], -4.0);
+        let sk = raised_sketch_call(
+            &r.picks[0],
+            [0.0, 0.0, 1.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            -4.0,
+        );
         assert_eq!(sk["plane"]["origin"], json!([6.0, 10.0, 10.0]));
         assert_eq!(raised_outer_line_call(&r, &json!("sk1"))["closed"], true);
         assert_eq!(raised_inner_line_call(&r, &json!("sk2"))["closed"], true);
-        assert_eq!(raised_extrude_call("Block", 8.0, "join", &json!("sk1"))["operation"], "join");
+        assert_eq!(
+            raised_extrude_call("Block", 8.0, "join", &json!("sk1"))["operation"],
+            "join"
+        );
         assert_eq!(reply(&r)["anchors"], 1);
 
         let rec = request(&json!({"faces": [pick()], "mode": "recessed"}), None).expect("recessed");
-        let rsk = recessed_sketch_call(&rec.picks[0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], 2.0);
+        let rsk = recessed_sketch_call(
+            &rec.picks[0],
+            [0.0, 0.0, 1.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            2.0,
+        );
         assert_eq!(rsk["plane"]["origin"], json!([10.0, 10.0, 8.0]));
         assert_eq!(recessed_cuts(&rec).len(), 3);
     }

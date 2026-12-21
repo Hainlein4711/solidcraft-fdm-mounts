@@ -1,7 +1,7 @@
 {
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "9 FDM hardware & mounting helpers: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-tie anchors, board/fan/VESA/NEMA mounts, dovetails, bearings & cutouts.",
   "capabilities": [
     "commands@0.2",
@@ -1120,6 +1120,58 @@
                   "title": "16×2 LCD Window (72 × 25 mm)"
                 },
                 {
+                  "const": "de9",
+                  "title": "D-sub DE-9, rear mount (20.5 × 11.4 mm + 2 × M3)"
+                },
+                {
+                  "const": "da15",
+                  "title": "D-sub DA-15, rear mount (28.8 × 11.4 mm + 2 × M3)"
+                },
+                {
+                  "const": "db25",
+                  "title": "D-sub DB-25, rear mount (42.5 × 11.4 mm + 2 × M3)"
+                },
+                {
+                  "const": "xlr-d",
+                  "title": "XLR D-series Housing (Ø 23.6 mm + 2 × M3)"
+                },
+                {
+                  "const": "jack-3.5",
+                  "title": "3.5 mm Panel Jack, M6 (Ø 6.2 mm)"
+                },
+                {
+                  "const": "jack-6.35",
+                  "title": "6.35 mm Panel Jack, 3/8\" (Ø 9.7 mm)"
+                },
+                {
+                  "const": "bnc",
+                  "title": "BNC Bulkhead (D-hole Ø 9.7 / 8.9 mm)"
+                },
+                {
+                  "const": "sma",
+                  "title": "SMA Bulkhead (D-hole Ø 6.5 / 6.0 mm)"
+                },
+                {
+                  "const": "led-3mm",
+                  "title": "3 mm LED Clip Holder (Ø 4.5 mm)"
+                },
+                {
+                  "const": "led-5mm",
+                  "title": "5 mm LED Clip Holder (Ø 6.5 mm)"
+                },
+                {
+                  "const": "tact-12mm",
+                  "title": "12 mm Push Button (Ø 12.2 mm)"
+                },
+                {
+                  "const": "pot-7mm",
+                  "title": "Potentiometer, M7 Bushing (Ø 7.2 mm + tab)"
+                },
+                {
+                  "const": "pot-9.5mm",
+                  "title": "Potentiometer, 3/8\" Bushing (Ø 9.7 mm + tab)"
+                },
+                {
                   "const": "custom-rect",
                   "title": "Custom rectangle"
                 },
@@ -1179,7 +1231,8 @@
             },
             "mounting_holes": {
               "type": "boolean",
-              "title": "Add display mounting holes",
+              "title": "Add mounting holes",
+              "description": "Screw holes of the IEC inlet, D-sub, XLR and display presets; the anti-rotation tab hole of the potentiometer presets.",
               "default": false
             }
           },

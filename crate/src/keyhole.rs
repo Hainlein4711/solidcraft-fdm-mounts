@@ -103,7 +103,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
     } else if let Some((_, hd, _, _)) = table {
         *hd
     } else {
-        return Err(field("head_diameter", "a custom size needs a head diameter above 0"));
+        return Err(field(
+            "head_diameter",
+            "a custom size needs a head diameter above 0",
+        ));
     };
 
     let shank_in = number(params, "shank_diameter", 0.0, SHANK_D_RANGE)?;
@@ -112,7 +115,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
     } else if let Some((_, _, sd, _)) = table {
         *sd
     } else {
-        return Err(field("shank_diameter", "a custom size needs a shank diameter above 0"));
+        return Err(field(
+            "shank_diameter",
+            "a custom size needs a shank diameter above 0",
+        ));
     };
 
     let hh_in = number(params, "head_height", 0.0, HEAD_H_RANGE)?;
@@ -121,7 +127,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
     } else if let Some((_, _, _, hh)) = table {
         *hh
     } else {
-        return Err(field("head_height", "a custom size needs a head height above 0"));
+        return Err(field(
+            "head_height",
+            "a custom size needs a head height above 0",
+        ));
     };
 
     if head_diameter <= shank_diameter {
@@ -272,11 +281,28 @@ mod tests {
         assert_eq!(r.total_depth(), 6.2);
         let entry = entry_cylinder_call(&r, &r.picks[0], [0.0, 0.0, 1.0]);
         assert_eq!(entry["diameter"], 8.4);
-        let sk = slot_sketch_call(&r.picks[0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], 2.5);
+        let sk = slot_sketch_call(
+            &r.picks[0],
+            [0.0, 0.0, 1.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            2.5,
+        );
         assert_eq!(sk["plane"]["origin"], json!([10.0, 10.0, 7.5]));
         assert_eq!(slot_line_call(12.0, 2.45, &json!("sk1"))["closed"], true);
-        assert_eq!(slot_extrude_call("Block", 2.7, &json!("sk1"))["direction"], "negative");
-        let end = end_cylinder_call(&r.picks[0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0], 12.0, 2.5, 8.4, 3.7);
+        assert_eq!(
+            slot_extrude_call("Block", 2.7, &json!("sk1"))["direction"],
+            "negative"
+        );
+        let end = end_cylinder_call(
+            &r.picks[0],
+            [0.0, 0.0, 1.0],
+            [1.0, 0.0, 0.0],
+            12.0,
+            2.5,
+            8.4,
+            3.7,
+        );
         assert_eq!(end["base"], json!([22.0, 10.0, 7.5]));
         assert_eq!(reply(&r)["keyholes"], 1);
     }

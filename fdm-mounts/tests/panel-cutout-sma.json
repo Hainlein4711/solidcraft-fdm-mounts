@@ -1,0 +1,47 @@
+{
+  "entry": "panel-cutout",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "sma",
+    "depth": 10,
+    "angle": 90,
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          100,
+          100,
+          10
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          100,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cutouts": 2,
+        "preset": "sma",
+        "effective_diameter": 7,
+        "effective_flat": 6.5
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 899254.712645
+      }
+    }
+  }
+}

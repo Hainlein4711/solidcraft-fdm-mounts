@@ -7,7 +7,7 @@
 //! - `mount-pattern`: Raspberry Pi, Arduino, 40–120 mm fans, NEMA 17, VESA 75/100 or custom grids.
 //! - `dovetail-joint`: sliding dovetail sockets & pins with perpendicular flank clearance.
 //! - `bearing-seat`: radial/linear bearing seats (`608`, `LM8UU`, etc.) & exact D-shaft bores.
-//! - `panel-cutout`: electronics/connector panel cutouts (`USB-C`, `KCD1`, `XT60`, `OLED`, etc.).
+//! - `panel-cutout`: connector, switch and display panel cutouts (`USB-C`, `D-sub`, `XLR`, `BNC`, pots, etc.).
 //! - `clearance`: saves or resets the user's default fit clearance in user storage.
 //! - `language`: chooses English or German for plugin messages.
 
@@ -16,6 +16,7 @@ mod boss;
 mod bottom;
 mod clearance;
 mod cutout;
+mod dflat;
 mod dovetail;
 mod heat_set;
 mod i18n;
@@ -42,6 +43,7 @@ mod component {
     use crate::boss;
     use crate::clearance;
     use crate::cutout;
+    use crate::dflat;
     use crate::dovetail;
     use crate::heat_set::{self, PlanError};
     use crate::i18n::{self, Lang, t, tf};
@@ -85,9 +87,12 @@ mod component {
     }
 
     impl dialog_provider::Guest for Plugin {
-        fn update_fields(entry: String, _values: String) -> Result<String, PluginError> {
+        fn update_fields(entry: String, values: String) -> Result<String, PluginError> {
             use_stored_language();
             let patch = match entry.as_str() {
+                "panel-cutout" => {
+                    cutout::dialog_patch(&serde_json::from_str(&values).unwrap_or(Value::Null))
+                }
                 "clearance" => clearance::dialog_patch(&stored_clearance()?),
                 // Field names at the top level, as SolidCraft's dialog hooks expect.
                 "language" => json!({
@@ -278,7 +283,9 @@ mod component {
                     )?;
                 }
                 ziptie::Mode::Recessed => {
-                    for (j, (offset, pts, depth)) in ziptie::recessed_cuts(&r).into_iter().enumerate() {
+                    for (j, (offset, pts, depth)) in
+                        ziptie::recessed_cuts(&r).into_iter().enumerate()
+                    {
                         let mut sk_call = ziptie::recessed_sketch_call(pick, n, u, v, offset);
                         sk_call["name"] = json!(format!("Zip-tie channel {}-{}", i + 1, j + 1));
                         let sk = parse(&commands::run("sketch.create", &sk_call.to_string())?)?;
@@ -446,96 +453,33 @@ mod component {
         for pick in &r.picks {
             let (n, x, y) = flat_face_frame(&pick.body, pick.index, "faces")?;
             let (u, v) = nut::rotated_frame(x, y, r.angle);
-            match r.shape {
-                cutout::Shape::Round { diameter } => {
-                    commands::run(
-                        "solid.cylinder",
-                        &cutout::round_cut_call(pick, n, diameter + 2.0 * r.clearance, r.depth)
-                            .to_string(),
-                    )?;
-                }
-                cutout::Shape::Rect { width, height } => {
-                    let hw = (width + 2.0 * r.clearance) / 2.0;
-                    let hh = (height + 2.0 * r.clearance) / 2.0;
-                    let sk = parse(&commands::run(
-                        "sketch.create",
-                        &cutout::sketch_call(pick, u, v).to_string(),
-                    )?)?;
-                    let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
-                    commands::run(
-                        "sketch.line",
-                        &cutout::poly_line_call(
-                            vec![[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]],
-                            &id,
-                        )
+            if let cutout::Shape::Round { diameter } = r.shape {
+                commands::run(
+                    "solid.cylinder",
+                    &cutout::round_cut_call(pick, n, diameter + 2.0 * r.clearance, r.depth)
                         .to_string(),
-                    )?;
-                    commands::run("sketch.finish", "{}")?;
-                    commands::run(
-                        "solid.extrude",
-                        &cutout::extrude_call(&pick.body, r.depth, &id).to_string(),
-                    )?;
-                }
-                cutout::Shape::Stadium { width, height } => {
-                    let eff_w = width + 2.0 * r.clearance;
-                    let eff_h = height + 2.0 * r.clearance;
-                    let span = (eff_w / 2.0 - eff_h / 2.0).max(0.1);
-                    let hh = eff_h / 2.0;
-                    let sk = parse(&commands::run(
-                        "sketch.create",
-                        &cutout::sketch_call(pick, u, v).to_string(),
-                    )?)?;
-                    let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
-                    commands::run(
-                        "sketch.line",
-                        &cutout::poly_line_call(
-                            vec![[-span, -hh], [span, -hh], [span, hh], [-span, hh]],
-                            &id,
-                        )
-                        .to_string(),
-                    )?;
-                    commands::run("sketch.finish", "{}")?;
-                    commands::run(
-                        "solid.extrude",
-                        &cutout::extrude_call(&pick.body, r.depth, &id).to_string(),
-                    )?;
+                )?;
+            } else if let Some(hole) = cutout::d_hole(&r) {
+                d_flat_cut(pick, n, u, v, hole, r.depth)?;
+            } else if let Some(points) = cutout::outline(&r) {
+                let sk = parse(&commands::run(
+                    "sketch.create",
+                    &cutout::sketch_call(&r.preset, pick, u, v).to_string(),
+                )?)?;
+                let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
+                commands::run(
+                    "sketch.line",
+                    &cutout::poly_line_call(points, &id).to_string(),
+                )?;
+                commands::run("sketch.finish", "{}")?;
+                commands::run(
+                    "solid.extrude",
+                    &cutout::extrude_call(&pick.body, r.depth, &id).to_string(),
+                )?;
+                if let cutout::Shape::Stadium { width, height } = r.shape {
                     for end in cutout::stadium_end_cuts(&r, pick, n, u, width, height) {
                         commands::run("solid.cylinder", &end.to_string())?;
                     }
-                }
-                cutout::Shape::Beveled {
-                    width,
-                    height,
-                    bevel,
-                } => {
-                    let hw = (width + 2.0 * r.clearance) / 2.0;
-                    let hh = (height + 2.0 * r.clearance) / 2.0;
-                    let b = bevel.min(hw * 0.5).min(hh * 0.5);
-                    let sk = parse(&commands::run(
-                        "sketch.create",
-                        &cutout::sketch_call(pick, u, v).to_string(),
-                    )?)?;
-                    let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
-                    commands::run(
-                        "sketch.line",
-                        &cutout::poly_line_call(
-                            vec![
-                                [-hw, -hh],
-                                [hw - b, -hh],
-                                [hw, -hh + b],
-                                [hw, hh - b],
-                                [hw - b, hh],
-                                [-hw, hh],
-                            ],
-                            &id,
-                        )
-                        .to_string(),
-                    )?;
-                    commands::run("sketch.finish", "{}")?;
-                    commands::run(
-                        "solid.extrude",
-                        &cutout::extrude_call(&pick.body, r.depth, &id).to_string(),
-                    )?;
                 }
             }
             for hole in cutout::mounting_hole_calls(&r, pick, u, v) {
@@ -545,13 +489,47 @@ mod component {
         Ok(cutout::reply(&r).to_string())
     }
 
+    /// Cuts a D-shaped hole: a tool cylinder, minus the part beyond the flat, cut from the part.
+    fn d_flat_cut(
+        pick: &nut::Pick,
+        n: [f64; 3],
+        u: [f64; 3],
+        v: [f64; 3],
+        hole: dflat::DHole,
+        depth: f64,
+    ) -> Result<(), PluginError> {
+        let rep = commands::run(
+            "solid.cylinder",
+            &dflat::tool_cylinder_call(pick, n, hole, depth, "FDM D-hole tool").to_string(),
+        )?;
+        let tool = created(&rep, "FDM D-hole tool");
+        let sk = parse(&commands::run(
+            "sketch.create",
+            &dflat::flat_sketch_call(pick, n, u, v, &nut::pick_name("D-hole flat", pick))
+                .to_string(),
+        )?)?;
+        let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
+        commands::run("sketch.line", &dflat::flat_line_call(hole, &id).to_string())?;
+        commands::run("sketch.finish", "{}")?;
+        commands::run(
+            "solid.extrude",
+            &dflat::flat_extrude_call(&tool, depth, &id).to_string(),
+        )?;
+        commands::run(
+            "solid.combine",
+            &dflat::combine_cut_call(&pick.body, &tool).to_string(),
+        )?;
+        Ok(())
+    }
+
     fn slotted_hole(params: &Value) -> Result<String, PluginError> {
         let saved = clearance::active(&stored_clearance()?);
         let r = slot::request(params, saved).map_err(from_plan)?;
         for pick in &r.picks {
             let (n, x, y) = flat_face_frame(&pick.body, pick.index, "faces")?;
             let (u, v) = slot::rotate_frame(x, y, r.angle);
-            for call in slot::end_cylinder_calls(pick, n, u, r.slot_length, r.eff_width(), r.depth) {
+            for call in slot::end_cylinder_calls(pick, n, u, r.slot_length, r.eff_width(), r.depth)
+            {
                 commands::run("solid.cylinder", &call.to_string())?;
             }
             let sketch = parse(&commands::run(
@@ -609,7 +587,10 @@ mod component {
                 &pcb_clip::clip_sketch_call(&r, pick, n, u, v).to_string(),
             )?)?;
             let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
-            commands::run("sketch.line", &pcb_clip::clip_line_call(&r, &id).to_string())?;
+            commands::run(
+                "sketch.line",
+                &pcb_clip::clip_line_call(&r, &id).to_string(),
+            )?;
             commands::run("sketch.finish", "{}")?;
             commands::run(
                 "solid.extrude",

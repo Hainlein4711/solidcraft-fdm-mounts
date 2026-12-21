@@ -8,12 +8,16 @@ Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **9 print-ready har
 - **Persistent fit clearance**: set your printer's per-side fit clearance once via **Default fit clearance** and reuse it across all hardware tools (or override per feature). Calibrated with FDM Toolkit's tolerance test? Enter half of its saved value: the Toolkit saves the difference in diameter.
 - **Bilingual**: English (default) and German (`Plugin language`), matching *FDM Toolkit*.
 
+**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+
+Tools that change an existing part work on it as it is when you run them: if you change the part later, run the tool again (SolidCraft does not re-run plugin tools when earlier features change).
+
 ---
 
 ## Install
 
 1. **Via SolidCraft Workshop** *(recommended)*: Open **[FDM Mounts & Hardware on SolidCraft Workshop](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts)** and click **Open in SolidCraft**.
-2. **Install from URL**: in SolidCraft open **Plugins -> Install from URL** and paste the latest release ZIP URL from [Releases](https://github.com/Hainlein4711/solidcraft-fdm-mounts/releases/latest) (`fdm-mounts-0.1.0.zip`).
+2. **Install from URL**: in SolidCraft open **Plugins -> Install from URL** and paste `Hainlein4711/solidcraft-fdm-mounts`. SolidCraft fetches the latest release from [Releases](https://github.com/Hainlein4711/solidcraft-fdm-mounts/releases/latest).
 
 ---
 
@@ -27,7 +31,7 @@ Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **9 print-ready har
 | `mount-pattern` | **Mount pattern** | Standard board, fan, motor & VESA hole/boss grids (+ optional fan cutout) | `rpi-full`, `rpi-zero`, `rpi-pico`, `arduino-uno`, `fan-40/60/80/120`, `nema-17`, `vesa-75/100`, `custom-grid` |
 | `dovetail-joint` | **Dovetail joint** | Sliding dovetail sockets & pins with perpendicular flank clearance | `socket`, `pin` |
 | `bearing-seat` | **Bearing seat** | Stepped radial/linear bearing seats with relief shoulder, or D-shaft bores | `608`, `6000`, `625`..`623`, `MR105`, `MR128`, `6700`, `6800`, `LM8UU`, `LM10UU`, `d-shaft-5/6/8`, `custom-*` |
-| `panel-cutout` | **Panel cutout** | Enclosure cutouts for switches, power, USB & displays (+ mounting holes) | `kcd1`, `iec-c14`, `usb-c`, `usb-a`, `micro-usb`, `hdmi`, `rj45`, `keystone`, `xt60`, `xt30`, `dc-5521`, `toggle-6mm`, `banana-4mm`, `pg7`/`pg9`/`m12`/`gx16`, `oled-096`, `lcd-1602`, `custom-*` |
+| `panel-cutout` | **Panel cutout** | Enclosure cutouts for switches, power, USB, D-sub, audio, RF, LEDs, pots & displays (+ optional mounting or tab holes) | 32 presets from `kcd1` to `pot-9.5mm` (listed below), `custom-rect`, `custom-round` |
 | `slotted-hole` | **Slotted hole** | Adjustable mounting slots with optional stepped head counterbore | `M2`–`M8`, `custom` |
 | `pcb-snap-clip` | **PCB snap clip** | Screwless snap-in PCB retention clips with 45° catch hook | `0.8`–`4.0 mm` PCB |
 | `clearance` | **Default fit clearance** | Saves or resets your default per-side clearance in user storage | Default `0.2 mm` |
@@ -78,7 +82,21 @@ Creates mating sliding dovetail `socket` cuts or `pin` joins along any flat face
 ### 7. Panel Cutout (`panel-cutout`)
 ![Panel cutout](images/panel-cutout.png)
 
-Cuts enclosure openings with saved clearance: `kcd1` rocker switch, `usb-c` (stadium profile), `usb-a`, `micro-usb`, `rj45`, `xt60` (polarized beveled), `dc-5521`, `pg7`/`pg9`/`m12`/`gx16` round glands, `oled-096` (with optional M2 holes), `lcd-1602` (with optional M2.5 holes), `custom-rect`, `custom-round`.
+Cuts an enclosure opening for a standard part at each picked point of a flat face. The fit clearance (saved default, or the **Fit clearance** field) is added on every side; **Rotation** turns the opening in the face. **Add mounting holes** also drills the extra holes a preset lists below (off by default). The dialog shows the chosen part and its size under the preset, in the plugin language.
+
+| Group | Presets (opening before fit clearance) |
+|---|---|
+| Switches & power | `kcd1` rocker switch 19.2 × 13 mm, `toggle-6mm` Ø 6.3 mm, `tact-12mm` 12 mm push button Ø 12.2 mm, `iec-c14` power inlet 27.5 × 20 mm with beveled corners (+ 2 × M3 holes 40 mm apart), `dc-5521` barrel jack Ø 11 mm, `xt60` 15.8 × 8.1 mm and `xt30` 10.5 × 5.4 mm (polarized, beveled), `banana-4mm` Ø 8 mm |
+| USB & network | `usb-c` 9 × 3.2 mm (rounded ends), `usb-a` 14.5 × 7 mm, `micro-usb` 8 × 3 mm, `hdmi` 15 × 5.5 mm, `rj45` 16 × 13.5 mm, `keystone` 14.7 × 19.3 mm |
+| D-sub (connector fitted from behind the panel) | `de9` 20.5 × 11.4 mm, `da15` 28.8 × 11.4 mm, `db25` 42.5 × 11.4 mm: D-shaped, wide end up, sides at 10° (+ 2 × Ø 3.2 mm holes 25 / 33.3 / 47 mm apart) |
+| Audio | `xlr-d` XLR panel connector in the common D-series housing, Ø 23.6 mm (+ 2 × Ø 3.2 mm holes on one diagonal of a 19 × 24 mm pattern: upper left and lower right as seen on the picked face), `jack-3.5` 3.5 mm jack with M6 thread Ø 6.2 mm, `jack-6.35` 6.35 mm jack with 3/8" thread Ø 9.7 mm |
+| RF bulkheads (D-hole, so the connector cannot turn) | `bnc` Ø 9.7 mm with the flat 8.9 mm from the far side, `sma` Ø 6.5 mm with the flat 6 mm from the far side; the flat is on the right, turn it with **Rotation** |
+| LEDs & potentiometers | `led-3mm` clip holder Ø 4.5 mm, `led-5mm` clip holder Ø 6.5 mm, `pot-7mm` M7 bushing Ø 7.2 mm (+ tab hole Ø 2.5 mm, 7.8 mm above the shaft), `pot-9.5mm` 3/8" bushing Ø 9.7 mm (+ tab hole Ø 2 mm, 7.9 mm above the shaft) |
+| Cable glands & round connectors | `pg7` Ø 12.5 mm, `pg9` Ø 15.2 mm, `m12` Ø 12 mm, `gx16` Ø 16 mm |
+| Displays | `oled-096` window 26 × 14 mm (+ 4 × M2 holes), `lcd-1602` window 72 × 25 mm (+ 4 × M2.5 holes) |
+| Your own size | `custom-rect` (**Width**, **Height**), `custom-round` (**Diameter**) |
+
+Sizes come from standards and makers' recommended panel holes where those exist (D-sub openings and hole spacing after CECC 75301-802; XLR D-series, BNC, SMA and LED clip holder drawings), otherwise from common panel-mount practice. Parts differ between makers: check the drawing of the part you bought and use `custom-rect` / `custom-round` when it differs. The potentiometer tab position varies most; if yours does not match, leave **Add mounting holes** off and drill the tab hole by hand.
 
 ### 8. Slotted Hole (`slotted-hole`)
 ![Slotted hole](images/slotted-hole.png)
@@ -101,7 +119,7 @@ Looking for heat-set insert holes, DIN 934/562 nut pockets & side slots, print o
 
 ## Feedback
 
-- Found a bug, missing a connector/board preset, or printed something with FDM Mounts & Hardware? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-fdm-mounts/issues).
+- Found a bug, missing a connector/board preset, or printed something with FDM Mounts & Hardware? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-fdm-mounts/issues). Every comment is read and answered.
 
 ## Support
 

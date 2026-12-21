@@ -1,0 +1,24 @@
+{
+  "entry": "panel-cutout",
+  "design": "block.sc",
+  "params": {
+    "preset": "custom-round",
+    "diameter": 0,
+    "faces": [
+      {
+        "type": "face",
+        "body": "Block",
+        "index": 0,
+        "point": [
+          10,
+          10,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "needs a diameter above 0"
+  }
+}

@@ -30,7 +30,9 @@ pub fn save(params: &Value) -> Result<(Option<Value>, Value), PlanError> {
             return Err(field("clearance", "must be a number"));
         }
         Some(v) => {
-            let n = v.as_f64().ok_or_else(|| field("clearance", "must be a number"))?;
+            let n = v
+                .as_f64()
+                .ok_or_else(|| field("clearance", "must be a number"))?;
             if !n.is_finite() || n < CLEARANCE_RANGE.0 || n > CLEARANCE_RANGE.1 {
                 return Err(field(
                     "clearance",
@@ -70,8 +72,7 @@ pub fn dialog_patch(stored: &Value) -> Value {
 
 /// FDM Toolkit's tolerance test saves the difference in diameter between hole and pin; this
 /// plugin's clearance is per side, so it is half of that.
-pub const TOOLKIT_HINT: &str =
-    "From FDM Toolkit's tolerance test: enter half of its saved clearance, which is the difference in diameter.";
+pub const TOOLKIT_HINT: &str = "From FDM Toolkit's tolerance test: enter half of its saved clearance, which is the difference in diameter.";
 
 #[cfg(test)]
 mod tests {
@@ -91,10 +92,7 @@ mod tests {
         // Nothing saved yet: the hint says how to take the value from FDM Toolkit's tolerance
         // test, which saves the difference in diameter, not the clearance per side.
         let hint = dialog_patch(&json!({}))["clearance"]["hint"].clone();
-        assert!(
-            hint.as_str().is_some_and(|h| h.contains("half")),
-            "{hint}"
-        );
+        assert!(hint.as_str().is_some_and(|h| h.contains("half")), "{hint}");
         let (cleared, reset_reply) = save(&json!({ "reset": true })).expect("reset");
         assert!(cleared.is_none());
         assert_eq!(reset_reply["reset"], json!(true));

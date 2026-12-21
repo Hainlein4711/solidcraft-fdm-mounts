@@ -34,10 +34,8 @@ pub const ROUND_PRESETS: &[(&str, f64, f64)] = &[
 ];
 
 /// (preset, width_mm, length_mm, thickness_mm)
-pub const RECT_PRESETS: &[(&str, f64, f64, f64)] = &[
-    ("10x5x2", 5.0, 10.0, 2.0),
-    ("20x5x2", 5.0, 20.0, 2.0),
-];
+pub const RECT_PRESETS: &[(&str, f64, f64, f64)] =
+    &[("10x5x2", 5.0, 10.0, 2.0), ("20x5x2", 5.0, 20.0, 2.0)];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mode {
@@ -152,14 +150,20 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
         } else if let Some((_, w, _, _)) = rect_preset {
             *w
         } else {
-            return Err(field("width", "a custom rectangular magnet needs a width above 0"));
+            return Err(field(
+                "width",
+                "a custom rectangular magnet needs a width above 0",
+            ));
         };
         let length = if l_in > 0.0 {
             l_in
         } else if let Some((_, _, l, _)) = rect_preset {
             *l
         } else {
-            return Err(field("length", "a custom rectangular magnet needs a length above 0"));
+            return Err(field(
+                "length",
+                "a custom rectangular magnet needs a length above 0",
+            ));
         };
         Shape::Rect { width, length }
     } else {
@@ -169,7 +173,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
         } else if let Some((_, d, _)) = round_preset {
             *d
         } else {
-            return Err(field("diameter", "a custom round magnet needs a diameter above 0"));
+            return Err(field(
+                "diameter",
+                "a custom round magnet needs a diameter above 0",
+            ));
         };
         Shape::Round { diameter }
     };
@@ -245,13 +252,7 @@ pub fn round_embedded_cut_call(r: &Request, pick: &Pick, n: [f64; 3], diameter: 
     })
 }
 
-pub fn rect_sketch_call(
-    r: &Request,
-    pick: &Pick,
-    n: [f64; 3],
-    u: [f64; 3],
-    v: [f64; 3],
-) -> Value {
+pub fn rect_sketch_call(r: &Request, pick: &Pick, n: [f64; 3], u: [f64; 3], v: [f64; 3]) -> Value {
     let offset = match r.mode {
         Mode::Open => 0.0,
         Mode::Embedded => r.cover_thickness,
@@ -340,8 +341,11 @@ mod tests {
 
     #[test]
     fn round_open_and_embedded_planning() {
-        let r = request(&json!({"faces": [pick()], "preset": "8x3", "vent_hole": true}), Some(0.1))
-            .expect("open round");
+        let r = request(
+            &json!({"faces": [pick()], "preset": "8x3", "vent_hole": true}),
+            Some(0.1),
+        )
+        .expect("open round");
         assert_eq!(r.mode, Mode::Open);
         assert_eq!(r.pocket_depth(), 3.2);
         let hole = round_open_hole_call(&r, &r.picks[0], 8.0);
@@ -366,7 +370,13 @@ mod tests {
     #[test]
     fn rect_magnet_planning() {
         let r = request(&json!({"faces": [pick()], "preset": "10x5x2"}), None).expect("rect");
-        let sk = rect_sketch_call(&r, &r.picks[0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]);
+        let sk = rect_sketch_call(
+            &r,
+            &r.picks[0],
+            [0.0, 0.0, 1.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+        );
         assert_eq!(sk["name"], "Magnet pocket");
         let ln = rect_line_call(&r, 5.0, 10.0, &json!("sk1"));
         assert_eq!(ln["closed"], true);

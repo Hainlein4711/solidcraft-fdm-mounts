@@ -208,14 +208,26 @@ mod tests {
     fn socket_and_pin_planning() {
         let sock = request(&json!({"faces": [pick()]}), Some(0.15)).expect("socket");
         assert_eq!(sock.mode, Mode::Socket);
-        let sk = sketch_call(&sock, &sock.picks[0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]);
+        let sk = sketch_call(
+            &sock,
+            &sock.picks[0],
+            [1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            [0.0, 0.0, 1.0],
+        );
         assert_eq!(sk["plane"]["origin"], json!([0.0, 10.0, 10.0]));
         assert_eq!(line_call(&sock, &json!("sk1"))["closed"], true);
-        assert_eq!(extrude_call(&sock, "Block", &json!("sk1"))["operation"], "cut");
+        assert_eq!(
+            extrude_call(&sock, "Block", &json!("sk1"))["operation"],
+            "cut"
+        );
         assert_eq!(reply(&sock)["dovetails"], 1);
 
         let pin = request(&json!({"faces": [pick()], "mode": "pin"}), None).expect("pin");
-        assert_eq!(extrude_call(&pin, "Block", &json!("sk1"))["operation"], "join");
+        assert_eq!(
+            extrude_call(&pin, "Block", &json!("sk1"))["operation"],
+            "join"
+        );
     }
 
     #[test]

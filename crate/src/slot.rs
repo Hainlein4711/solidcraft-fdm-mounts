@@ -93,7 +93,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
             return Err(field("width", "a custom slot needs a width above 0"));
         }
         custom_w
-    } else if matches!(size, "M2" | "M2.5" | "M3" | "M3.5" | "M4" | "M5" | "M6" | "M8") {
+    } else if matches!(
+        size,
+        "M2" | "M2.5" | "M3" | "M3.5" | "M4" | "M5" | "M6" | "M8"
+    ) {
         if custom_w > 0.0 {
             custom_w
         } else {
@@ -115,7 +118,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
     let head_diameter = head_diameter_for(size, width);
     let head_depth = number(params, "head_depth", 3.2, (1.0, 30.0))?;
     if counterbore && head_depth >= depth - 0.5 {
-        return Err(field("head_depth", "must be less than total depth minus 0.5 mm"));
+        return Err(field(
+            "head_depth",
+            "must be less than total depth minus 0.5 mm",
+        ));
     }
 
     let cl_in = number(params, "clearance", 0.0, CLEARANCE_RANGE)?;
@@ -248,11 +254,24 @@ mod tests {
         assert!((r.eff_width() - 4.7).abs() < 1e-6);
         assert!((r.eff_head_width() - 7.4).abs() < 1e-6);
         let (u, v) = rotate_frame([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], 0.0);
-        let cyls = end_cylinder_calls(&r.picks[0], [0.0, 0.0, 1.0], u, r.slot_length, r.eff_width(), r.depth);
+        let cyls = end_cylinder_calls(
+            &r.picks[0],
+            [0.0, 0.0, 1.0],
+            u,
+            r.slot_length,
+            r.eff_width(),
+            r.depth,
+        );
         assert_eq!(cyls[0]["operation"], "cut");
         assert!(bridge_sketch_call(&r.picks[0], u, v).get("plane").is_some());
-        assert_eq!(bridge_line_call(r.slot_length, r.eff_width(), &json!(1))["closed"], true);
-        assert_eq!(bridge_extrude_call("Body1", r.depth, &json!(1))["operation"], "cut");
+        assert_eq!(
+            bridge_line_call(r.slot_length, r.eff_width(), &json!(1))["closed"],
+            true
+        );
+        assert_eq!(
+            bridge_extrude_call("Body1", r.depth, &json!(1))["operation"],
+            "cut"
+        );
         assert_eq!(reply(&r)["count"], 1);
     }
 }

@@ -3,10 +3,11 @@
 
 use serde_json::{Value, json};
 
+use crate::dflat::{self, DHole};
 use crate::heat_set::{PlanError, field};
 use crate::i18n::tf;
 use crate::label::rounded;
-use crate::nut::{Pick, parse_picks, round};
+use crate::nut::{Pick, parse_picks, pick_name, round};
 
 const DEFAULT_PRESET: &str = "608";
 const DEFAULT_CLEARANCE: f64 = 0.15;
@@ -118,7 +119,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
         } else if let Some((_, d, _)) = dshaft_preset {
             *d
         } else {
-            return Err(field("outer_diameter", "a custom D-shaft needs a diameter above 0"));
+            return Err(field(
+                "outer_diameter",
+                "a custom D-shaft needs a diameter above 0",
+            ));
         };
         let f_in = number(params, "flat_height", 0.0, DIAM_RANGE)?;
         let flat_height = if f_in > 0.0 {
@@ -126,7 +130,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
         } else if let Some((_, _, f)) = dshaft_preset {
             *f
         } else {
-            return Err(field("flat_height", "a custom D-shaft needs a flat height above 0"));
+            return Err(field(
+                "flat_height",
+                "a custom D-shaft needs a flat height above 0",
+            ));
         };
         if flat_height >= diameter || flat_height <= diameter * 0.5 {
             return Err(field(
@@ -149,7 +156,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
         } else if let Some((_, od, _, _)) = bearing_preset {
             *od
         } else {
-            return Err(field("outer_diameter", "a custom bearing needs an outer diameter above 0"));
+            return Err(field(
+                "outer_diameter",
+                "a custom bearing needs an outer diameter above 0",
+            ));
         };
         let id_in = number(params, "inner_diameter", 0.0, DIAM_RANGE)?;
         let inner_d = if id_in > 0.0 {
@@ -157,7 +167,10 @@ pub fn request(params: &Value, saved_clearance: Option<f64>) -> Result<Request, 
         } else if let Some((_, _, id, _)) = bearing_preset {
             *id
         } else {
-            return Err(field("inner_diameter", "a custom bearing needs an inner diameter above 0"));
+            return Err(field(
+                "inner_diameter",
+                "a custom bearing needs an inner diameter above 0",
+            ));
         };
         if inner_d >= outer_d - 1.0 {
             return Err(field(
@@ -260,85 +273,48 @@ pub fn bearing_relief_cut_call(r: &Request, pick: &Pick, n: [f64; 3]) -> Option<
     }))
 }
 
-pub fn dshaft_tool_cylinder_call(r: &Request, pick: &Pick, n: [f64; 3], tool_name: &str) -> Option<Value> {
+fn dshaft_hole(r: &Request) -> Option<(DHole, f64)> {
     let Kind::DShaft {
         diameter,
+        flat_height,
         shaft_depth,
         ..
     } = r.kind
     else {
         return None;
     };
-    let base = [
-        pick.point[0] + n[0] * 0.2,
-        pick.point[1] + n[1] * 0.2,
-        pick.point[2] + n[2] * 0.2,
-    ];
-    Some(json!({
-        "base": rounded(base),
-        "axis": rounded([-n[0], -n[1], -n[2]]),
-        "diameter": round(diameter + 2.0 * r.clearance),
-        "height": round(shaft_depth + 0.2),
-        "operation": "new",
-        "body_name": tool_name,
-    }))
+    Some((
+        DHole::with_clearance(diameter, flat_height, r.clearance),
+        shaft_depth,
+    ))
+}
+
+pub fn dshaft_tool_cylinder_call(
+    r: &Request,
+    pick: &Pick,
+    n: [f64; 3],
+    tool_name: &str,
+) -> Option<Value> {
+    let (hole, depth) = dshaft_hole(r)?;
+    Some(dflat::tool_cylinder_call(pick, n, hole, depth, tool_name))
 }
 
 pub fn dshaft_flat_sketch_call(pick: &Pick, n: [f64; 3], u: [f64; 3], v: [f64; 3]) -> Value {
-    let origin = [
-        pick.point[0] + n[0] * 0.3,
-        pick.point[1] + n[1] * 0.3,
-        pick.point[2] + n[2] * 0.3,
-    ];
-    json!({
-        "plane": {
-            "origin": rounded(origin),
-            "x_dir": rounded(u),
-            "y_dir": rounded(v),
-        },
-        "name": "D-shaft flat",
-    })
+    dflat::flat_sketch_call(pick, n, u, v, &pick_name("D-shaft flat", pick))
 }
 
 pub fn dshaft_flat_line_call(r: &Request, sketch: &Value) -> Option<Value> {
-    let Kind::DShaft {
-        diameter,
-        flat_height,
-        ..
-    } = r.kind
-    else {
-        return None;
-    };
-    let r_eff = diameter / 2.0 + r.clearance;
-    let flat_x = round(flat_height - diameter / 2.0 + r.clearance);
-    let extent = round(r_eff + 1.0);
-    Some(json!({
-        "points": [[flat_x, -extent], [extent, -extent], [extent, extent], [flat_x, extent]],
-        "closed": true,
-        "sketch": sketch,
-    }))
+    let (hole, _) = dshaft_hole(r)?;
+    Some(dflat::flat_line_call(hole, sketch))
 }
 
 pub fn dshaft_flat_extrude_call(r: &Request, tool_body: &str, sketch: &Value) -> Option<Value> {
-    let Kind::DShaft { shaft_depth, .. } = r.kind else {
-        return None;
-    };
-    Some(json!({
-        "sketch": sketch,
-        "distance": round(shaft_depth + 0.4),
-        "direction": "negative",
-        "operation": "cut",
-        "targets": [tool_body],
-    }))
+    let (_, depth) = dshaft_hole(r)?;
+    Some(dflat::flat_extrude_call(tool_body, depth, sketch))
 }
 
 pub fn dshaft_combine_cut_call(target_body: &str, tool_body: &str) -> Value {
-    json!({
-        "target": target_body,
-        "tools": [tool_body],
-        "operation": "cut",
-        "keep_tools": false,
-    })
+    dflat::combine_cut_call(target_body, tool_body)
 }
 
 pub fn reply(r: &Request) -> Value {
@@ -399,8 +375,19 @@ mod tests {
         let d = request(&json!({"faces": [pick()], "preset": "d-shaft-5"}), None).expect("d5");
         let cyl = dshaft_tool_cylinder_call(&d, &d.picks[0], [0.0, 0.0, 1.0], "Tool").expect("cyl");
         assert_eq!(cyl["diameter"], 5.3);
-        assert_eq!(dshaft_flat_sketch_call(&d.picks[0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0])["name"], "D-shaft flat");
-        assert!(dshaft_flat_line_call(&d, &json!("sk1")).is_some());
+        assert_eq!(
+            dshaft_flat_sketch_call(
+                &d.picks[0],
+                [0.0, 0.0, 1.0],
+                [1.0, 0.0, 0.0],
+                [0.0, 1.0, 0.0]
+            )["name"],
+            "D-shaft flat at 10, 10, 10"
+        );
+        // Same numbers as before the D-hole helpers were shared with the panel cut-outs.
+        let line = dshaft_flat_line_call(&d, &json!("sk1")).expect("line");
+        assert_eq!(line["points"][0], json!([2.15, -3.65]));
+        assert_eq!(line["points"][2], json!([3.65, 3.65]));
         assert!(dshaft_flat_extrude_call(&d, "Tool", &json!("sk1")).is_some());
         assert_eq!(dshaft_combine_cut_call("Block", "Tool")["operation"], "cut");
         assert_eq!(reply(&d)["effective_diameter"], 5.3);

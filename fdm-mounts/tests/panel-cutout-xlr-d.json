@@ -1,0 +1,37 @@
+{
+  "entry": "panel-cutout",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "xlr-d",
+    "depth": 10,
+    "mounting_holes": true,
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cutouts": 1,
+        "preset": "xlr-d",
+        "effective_diameter": 24.1,
+        "extra_holes": 2
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 895277.479383
+      }
+    }
+  }
+}

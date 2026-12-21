@@ -1,0 +1,37 @@
+{
+  "entry": "panel-cutout",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "pot-7mm",
+    "depth": 10,
+    "mounting_holes": true,
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cutouts": 1,
+        "preset": "pot-7mm",
+        "effective_diameter": 7.7,
+        "extra_holes": 1
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 899485.250044
+      }
+    }
+  }
+}

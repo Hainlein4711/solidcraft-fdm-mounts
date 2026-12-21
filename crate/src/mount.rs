@@ -89,8 +89,16 @@ struct PresetSpec {
     center_diameter: Option<f64>,
 }
 
-fn spec(offsets: Vec<[f64; 2]>, default_size: &'static str, center_diameter: Option<f64>) -> PresetSpec {
-    PresetSpec { offsets, default_size, center_diameter }
+fn spec(
+    offsets: Vec<[f64; 2]>,
+    default_size: &'static str,
+    center_diameter: Option<f64>,
+) -> PresetSpec {
+    PresetSpec {
+        offsets,
+        default_size,
+        center_diameter,
+    }
 }
 
 fn preset_spec(preset: &str) -> Option<PresetSpec> {
@@ -202,7 +210,8 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         }
         spec(pts, "M3", None)
     } else {
-        preset_spec(preset).ok_or_else(|| field("preset", tf("unknown preset `{0}`", &[&preset])))?
+        preset_spec(preset)
+            .ok_or_else(|| field("preset", tf("unknown preset `{0}`", &[&preset])))?
     };
 
     let style = match params.get("style") {

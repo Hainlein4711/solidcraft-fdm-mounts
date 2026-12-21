@@ -1,0 +1,48 @@
+{
+  "entry": "panel-cutout",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "de9",
+    "depth": 10,
+    "mounting_holes": true,
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          100,
+          150,
+          10
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cutouts": 2,
+        "preset": "de9",
+        "effective_height": 11.9,
+        "extra_holes": 4,
+        "mounting_holes": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 895156.87551
+      }
+    }
+  }
+}

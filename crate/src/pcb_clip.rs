@@ -176,9 +176,15 @@ mod tests {
         });
         let r = request(&p, Some(0.2)).unwrap();
         let (u, v) = rotate_frame([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], 0.0);
-        assert_eq!(clip_sketch_call(&r, &r.picks[0], [0.0, 0.0, 1.0], u, v)["name"], "PCB snap clip");
+        assert_eq!(
+            clip_sketch_call(&r, &r.picks[0], [0.0, 0.0, 1.0], u, v)["name"],
+            "PCB snap clip"
+        );
         assert_eq!(clip_line_call(&r, &json!(1))["closed"], true);
-        assert_eq!(clip_extrude_call(&r, "Body1", &json!(1))["operation"], "join");
+        assert_eq!(
+            clip_extrude_call(&r, "Body1", &json!(1))["operation"],
+            "join"
+        );
         assert_eq!(reply(&r)["count"], 1);
     }
 }
