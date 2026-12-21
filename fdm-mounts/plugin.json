@@ -1,7 +1,7 @@
 {
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "9 FDM hardware & mounting helpers: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-tie anchors, board/fan/VESA/NEMA mounts, dovetails, bearings & cutouts.",
   "capabilities": [
     "commands@0.2",
@@ -44,7 +44,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "preset": {
               "type": "string",
@@ -162,7 +163,8 @@
               "default": 0,
               "minimum": 0,
               "maximum": 2,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
             },
             "chamfer": {
               "type": "number",
@@ -202,7 +204,10 @@
               "unit": "mm"
             }
           },
-          "title": "Magnet pocket"
+          "title": "Magnet pocket",
+          "x-solidcraft-submit-label": "Cut Magnet Pocket",
+          "x-solidcraft-icon": "icons/magnet-pocket.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -234,7 +239,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "size": {
               "type": "string",
@@ -325,10 +331,14 @@
               "default": 0,
               "minimum": 0,
               "maximum": 2,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
             }
           },
-          "title": "Keyhole slot"
+          "title": "Keyhole slot",
+          "x-solidcraft-submit-label": "Cut Keyhole Slot",
+          "x-solidcraft-icon": "icons/keyhole-slot.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -360,7 +370,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "size": {
               "type": "string",
@@ -426,7 +437,8 @@
               "default": 8,
               "minimum": 3,
               "maximum": 50,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
             },
             "wall": {
               "type": "number",
@@ -453,7 +465,10 @@
               "unit": "mm"
             }
           },
-          "title": "Zip-tie anchor"
+          "title": "Zip-tie anchor",
+          "x-solidcraft-submit-label": "Add Zip-Tie Anchor",
+          "x-solidcraft-icon": "icons/zip-tie-anchor.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -485,7 +500,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "preset": {
               "type": "string",
@@ -658,7 +674,8 @@
               "default": 0.8,
               "minimum": 0,
               "maximum": 10,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
             },
             "insert_length": {
               "type": "number",
@@ -712,7 +729,10 @@
               "maximum": 8
             }
           },
-          "title": "Mount pattern"
+          "title": "Mount pattern",
+          "x-solidcraft-submit-label": "Add Mount Pattern",
+          "x-solidcraft-icon": "icons/mount-pattern.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -744,7 +764,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "mode": {
               "type": "string",
@@ -783,7 +804,8 @@
               "default": 15,
               "minimum": 5,
               "maximum": 35,
-              "unit": "deg"
+              "unit": "deg",
+              "x-solidcraft-section": "Fit & options"
             },
             "length": {
               "type": "number",
@@ -810,7 +832,10 @@
               "unit": "mm"
             }
           },
-          "title": "Dovetail joint"
+          "title": "Dovetail joint",
+          "x-solidcraft-submit-label": "Cut Dovetail Joint",
+          "x-solidcraft-icon": "icons/dovetail-joint.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -842,7 +867,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "preset": {
               "type": "string",
@@ -961,7 +987,8 @@
               "default": 1.5,
               "minimum": 0.2,
               "maximum": 10,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
             },
             "chamfer": {
               "type": "number",
@@ -1004,7 +1031,10 @@
               "unit": "mm"
             }
           },
-          "title": "Bearing seat"
+          "title": "Bearing seat",
+          "x-solidcraft-submit-label": "Cut Bearing Seat",
+          "x-solidcraft-icon": "icons/bearing-seat.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -1036,7 +1066,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "preset": {
               "type": "string",
@@ -1219,7 +1250,8 @@
               "default": 0,
               "minimum": 0,
               "maximum": 360,
-              "unit": "deg"
+              "unit": "deg",
+              "x-solidcraft-section": "Fit & options"
             },
             "clearance": {
               "type": "number",
@@ -1236,7 +1268,10 @@
               "default": false
             }
           },
-          "title": "Panel cutout"
+          "title": "Panel cutout",
+          "x-solidcraft-submit-label": "Cut Panel Opening",
+          "x-solidcraft-icon": "icons/panel-cutout.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -1268,7 +1303,8 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "size": {
               "type": "string",
@@ -1315,31 +1351,36 @@
             },
             "width": {
               "type": "number",
-              "title": "Custom width (mm, 0 = preset)",
+              "title": "Custom width (0 = preset)",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 40.0
+              "maximum": 40.0,
+              "unit": "mm"
             },
             "slot_length": {
               "type": "number",
-              "title": "Center-to-center travel (mm)",
+              "title": "Center-to-center travel",
               "default": 10.0,
               "minimum": 2.0,
-              "maximum": 80.0
+              "maximum": 80.0,
+              "unit": "mm"
             },
             "depth": {
               "type": "number",
-              "title": "Slot depth (mm)",
+              "title": "Slot depth",
               "default": 10.0,
               "minimum": 1.0,
-              "maximum": 100.0
+              "maximum": 100.0,
+              "unit": "mm"
             },
             "angle": {
               "type": "number",
-              "title": "Rotation angle (°)",
+              "title": "Rotation angle",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 360.0
+              "maximum": 360.0,
+              "unit": "deg",
+              "x-solidcraft-section": "Fit & options"
             },
             "counterbore": {
               "type": "boolean",
@@ -1348,19 +1389,24 @@
             },
             "head_depth": {
               "type": "number",
-              "title": "Counterbore depth (mm)",
+              "title": "Counterbore depth",
               "default": 3.2,
               "minimum": 1.0,
-              "maximum": 30.0
+              "maximum": 30.0,
+              "unit": "mm"
             },
             "clearance": {
               "type": "number",
-              "title": "Clearance per side (mm, 0 = saved)",
+              "title": "Clearance per side (0 = saved)",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 2.0
+              "maximum": 2.0,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Cut Slotted Hole",
+          "x-solidcraft-icon": "icons/slotted-hole.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -1392,58 +1438,70 @@
                 "accept": [
                   "face"
                 ]
-              }
+              },
+              "x-solidcraft-section": "Setup & dimensions"
             },
             "pcb_thickness": {
               "type": "number",
-              "title": "PCB thickness (mm)",
+              "title": "PCB thickness",
               "default": 1.6,
               "minimum": 0.8,
-              "maximum": 4.0
+              "maximum": 4.0,
+              "unit": "mm"
             },
             "standoff_height": {
               "type": "number",
-              "title": "Standoff height (mm)",
+              "title": "Standoff height",
               "default": 5.0,
               "minimum": 2.0,
-              "maximum": 30.0
+              "maximum": 30.0,
+              "unit": "mm"
             },
             "clip_width": {
               "type": "number",
-              "title": "Clip width (mm)",
+              "title": "Clip width",
               "default": 6.0,
               "minimum": 3.0,
-              "maximum": 20.0
+              "maximum": 20.0,
+              "unit": "mm"
             },
             "arm_thickness": {
               "type": "number",
-              "title": "Arm thickness (mm)",
+              "title": "Arm thickness",
               "default": 1.8,
               "minimum": 1.0,
-              "maximum": 4.0
+              "maximum": 4.0,
+              "unit": "mm"
             },
             "hook_overhang": {
               "type": "number",
-              "title": "Hook overhang (mm)",
+              "title": "Hook overhang",
               "default": 1.4,
               "minimum": 0.6,
-              "maximum": 4.0
+              "maximum": 4.0,
+              "unit": "mm"
             },
             "angle": {
               "type": "number",
-              "title": "Rotation angle (°)",
+              "title": "Rotation angle",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 360.0
+              "maximum": 360.0,
+              "unit": "deg",
+              "x-solidcraft-section": "Fit & options"
             },
             "clearance": {
               "type": "number",
-              "title": "PCB fit clearance (mm, 0 = saved)",
+              "title": "PCB fit clearance (0 = saved)",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 1.5
+              "maximum": 1.5,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Add PCB Snap Clip",
+          "x-solidcraft-icon": "icons/pcb-snap-clip.svg",
+          "x-solidcraft-sections": "collapsible"
         },
         "slots": [
           {
@@ -1476,7 +1534,10 @@
               "title": "Reset to built-in defaults",
               "default": false
             }
-          }
+          },
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Save Clearance",
+          "x-solidcraft-icon": "icons/clearance.svg"
         },
         "slots": [
           {
@@ -1511,7 +1572,10 @@
                 }
               ]
             }
-          }
+          },
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Set Language",
+          "x-solidcraft-icon": "icons/language.svg"
         },
         "slots": [
           {
@@ -1525,11 +1589,25 @@
     "ribbon_groups": [
       {
         "label": "FDM Mounts",
-        "entries": ["magnet-pocket", "keyhole-slot", "slotted-hole", "zip-tie-anchor", "mount-pattern", "panel-cutout", "bearing-seat", "pcb-snap-clip", "dovetail-joint", "clearance", "language"]
+        "entries": [
+          "magnet-pocket",
+          "keyhole-slot",
+          "slotted-hole",
+          "zip-tie-anchor",
+          "mount-pattern",
+          "panel-cutout",
+          "bearing-seat",
+          "pcb-snap-clip",
+          "dovetail-joint",
+          "clearance",
+          "language"
+        ],
+        "icon": "icons/fdm-mounts.svg"
       }
     ]
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-fdm-mounts"
-  }
+  },
+  "min_host_version": "0.68.0"
 }

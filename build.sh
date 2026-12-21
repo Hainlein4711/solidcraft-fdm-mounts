@@ -9,5 +9,5 @@ wasm-tools component new crate/target/wasm32-unknown-unknown/release/fdm_mounts.
 "$CLI" plugin check fdm-mounts
 "$CLI" plugin test fdm-mounts --require-cases
 rm -f fdm-mounts.zip
-(cd fdm-mounts && zip -q ../fdm-mounts.zip plugin.json fdm-mounts.wasm)
+(cd fdm-mounts && zip -rq ../fdm-mounts.zip plugin.json fdm-mounts.wasm icons)
 echo "done: fdm-mounts.zip"

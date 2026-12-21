@@ -8,7 +8,7 @@ Clean-room Rust/WebAssembly plugin for **SolidCraft** adding **9 print-ready har
 - **Persistent fit clearance**: set your printer's per-side fit clearance once via **Default fit clearance** and reuse it across all hardware tools (or override per feature). Calibrated with FDM Toolkit's tolerance test? Enter half of its saved value: the Toolkit saves the difference in diameter.
 - **Bilingual**: English (default) and German (`Plugin language`), matching *FDM Toolkit*.
 
-**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
 
 Tools that change an existing part work on it as it is when you run them: if you change the part later, run the tool again (SolidCraft does not re-run plugin tools when earlier features change).
 

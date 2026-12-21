@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Default Clearance</title>
+  <path d="M12 22 L28 22 L28 46 L12 46 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 22 L52 22 L52 46 L36 46 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32 14 L32 50" fill="none" stroke="#c06f00" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
