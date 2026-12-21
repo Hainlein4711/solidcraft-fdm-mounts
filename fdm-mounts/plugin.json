@@ -1,7 +1,7 @@
 {
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "9 FDM hardware & mounting helpers: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-tie anchors, board/fan/VESA/NEMA mounts, dovetails, bearings & cutouts.",
   "capabilities": [
     "commands@0.2",
@@ -165,7 +165,8 @@
               "minimum": 0,
               "maximum": 2,
               "unit": "mm",
-              "x-solidcraft-section": "Fit & options"
+              "x-solidcraft-section": "Fit & options",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             },
             "chamfer": {
               "type": "number",
@@ -333,7 +334,8 @@
               "minimum": 0,
               "maximum": 2,
               "unit": "mm",
-              "x-solidcraft-section": "Fit & options"
+              "x-solidcraft-section": "Fit & options",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             }
           },
           "title": "Keyhole slot",
@@ -463,7 +465,8 @@
               "default": 0,
               "minimum": 0,
               "maximum": 2,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             }
           },
           "title": "Zip-tie anchor",
@@ -830,7 +833,8 @@
               "default": 0,
               "minimum": 0,
               "maximum": 2,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             }
           },
           "title": "Dovetail joint",
@@ -1029,7 +1033,8 @@
               "default": 0,
               "minimum": 0,
               "maximum": 2,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             }
           },
           "title": "Bearing seat",
@@ -1260,7 +1265,8 @@
               "default": 0,
               "minimum": 0,
               "maximum": 2,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             },
             "mounting_holes": {
               "type": "boolean",
@@ -1402,7 +1408,8 @@
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 2.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Cut Slotted Hole",
@@ -1497,7 +1504,8 @@
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 1.5,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Add PCB Snap Clip",
@@ -1528,7 +1536,8 @@
               "default": 0.2,
               "minimum": 0.0,
               "maximum": 2.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fdm-mounts#readme"
             },
             "reset": {
               "type": "boolean",
