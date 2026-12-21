@@ -1,0 +1,40 @@
+{
+  "entry": "magnet-pocket",
+  "design": "big-plate.sc",
+  "params": {
+    "preset": "10x5x2",
+    "mode": "open",
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          100,
+          150,
+          10
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "pockets": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

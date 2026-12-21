@@ -1,0 +1,38 @@
+{
+  "entry": "pcb-snap-clip",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          100,
+          150,
+          10
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "count": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

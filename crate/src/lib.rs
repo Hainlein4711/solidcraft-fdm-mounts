@@ -24,6 +24,7 @@ mod keyhole;
 mod label;
 mod magnet;
 mod mount;
+mod names;
 mod nut;
 mod pcb_clip;
 mod slot;
@@ -51,18 +52,56 @@ mod component {
     use crate::label;
     use crate::magnet;
     use crate::mount;
+    use crate::names::FeatureNames;
     use crate::nut;
     use crate::pcb_clip;
     use crate::slot;
     use crate::ziptie;
+    use std::cell::RefCell;
 
     const CLEARANCE_KEY: &str = "clearance";
     const LANGUAGE_KEY: &str = "language";
+
+    thread_local! {
+        /// The feature names of this run's design, read on the first sketch the run creates.
+        static NAMES: RefCell<Option<FeatureNames>> = const { RefCell::new(None) };
+    }
+
+    /// Runs `sketch.create` under a name no other feature has yet (see `names.rs`), so a
+    /// second pick or a second run does not fail with "another feature is called …".
+    fn create_sketch(call: &Value) -> Result<String, PluginError> {
+        let mut call = call.clone();
+        if let Some(wanted) = call.get("name").and_then(Value::as_str).map(str::to_string) {
+            let loaded = NAMES.with(|n| n.try_borrow().map(|s| s.is_some()).unwrap_or(false));
+            if !loaded {
+                let doc = parse(&commands::run("document.inspect", "{}")?)?;
+                NAMES.with(|n| {
+                    if let Ok(mut slot) = n.try_borrow_mut() {
+                        *slot = Some(FeatureNames::from_document(&doc));
+                    }
+                });
+            }
+            let name = NAMES.with(|n| {
+                n.try_borrow_mut()
+                    .ok()
+                    .and_then(|mut slot| slot.as_mut().map(|names| names.claim(&wanted)))
+            });
+            if let Some(name) = name {
+                call["name"] = json!(name);
+            }
+        }
+        commands::run("sketch.create", &call.to_string())
+    }
 
     struct Plugin;
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            NAMES.with(|n| {
+                if let Ok(mut slot) = n.try_borrow_mut() {
+                    *slot = None;
+                }
+            });
             use_stored_language();
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
@@ -146,10 +185,9 @@ mod component {
                 },
                 magnet::Shape::Rect { width, length } => {
                     let (u, v) = nut::rotated_frame(x, y, r.angle);
-                    let sketch = parse(&commands::run(
-                        "sketch.create",
-                        &magnet::rect_sketch_call(&r, pick, n, u, v).to_string(),
-                    )?)?;
+                    let sketch = parse(&create_sketch(&magnet::rect_sketch_call(
+                        &r, pick, n, u, v,
+                    ))?)?;
                     let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
                     commands::run(
                         "sketch.line",
@@ -183,7 +221,7 @@ mod component {
 
             let mut sk_front_call = keyhole::slot_sketch_call(pick, n, u, v, 0.0);
             sk_front_call["name"] = json!(format!("Keyhole front {}", i + 1));
-            let sk_front = parse(&commands::run("sketch.create", &sk_front_call.to_string())?)?;
+            let sk_front = parse(&create_sketch(&sk_front_call)?)?;
             let id_front = sk_front.get("sketch").cloned().unwrap_or(Value::Null);
             commands::run(
                 "sketch.line",
@@ -210,7 +248,7 @@ mod component {
 
             let mut sk_rear_call = keyhole::slot_sketch_call(pick, n, u, v, r.front_wall);
             sk_rear_call["name"] = json!(format!("Keyhole rear {}", i + 1));
-            let sk_rear = parse(&commands::run("sketch.create", &sk_rear_call.to_string())?)?;
+            let sk_rear = parse(&create_sketch(&sk_rear_call)?)?;
             let id_rear = sk_rear.get("sketch").cloned().unwrap_or(Value::Null);
             commands::run(
                 "sketch.line",
@@ -249,7 +287,7 @@ mod component {
                     let half = r.bridge_length / 2.0;
                     let mut sk1_call = ziptie::raised_sketch_call(pick, n, u, v, -half);
                     sk1_call["name"] = json!(format!("Zip-tie bridge {}", i + 1));
-                    let sk1 = parse(&commands::run("sketch.create", &sk1_call.to_string())?)?;
+                    let sk1 = parse(&create_sketch(&sk1_call)?)?;
                     let id1 = sk1.get("sketch").cloned().unwrap_or(Value::Null);
                     commands::run(
                         "sketch.line",
@@ -264,7 +302,7 @@ mod component {
 
                     let mut sk2_call = ziptie::raised_sketch_call(pick, n, u, v, -(half + 0.2));
                     sk2_call["name"] = json!(format!("Zip-tie slot {}", i + 1));
-                    let sk2 = parse(&commands::run("sketch.create", &sk2_call.to_string())?)?;
+                    let sk2 = parse(&create_sketch(&sk2_call)?)?;
                     let id2 = sk2.get("sketch").cloned().unwrap_or(Value::Null);
                     commands::run(
                         "sketch.line",
@@ -288,7 +326,7 @@ mod component {
                     {
                         let mut sk_call = ziptie::recessed_sketch_call(pick, n, u, v, offset);
                         sk_call["name"] = json!(format!("Zip-tie channel {}-{}", i + 1, j + 1));
-                        let sk = parse(&commands::run("sketch.create", &sk_call.to_string())?)?;
+                        let sk = parse(&create_sketch(&sk_call)?)?;
                         let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
                         commands::run(
                             "sketch.line",
@@ -393,10 +431,7 @@ mod component {
         for pick in &r.picks {
             let (n, x, y) = flat_face_frame(&pick.body, pick.index, "faces")?;
             let (u, v) = nut::rotated_frame(x, y, r.angle);
-            let sk = parse(&commands::run(
-                "sketch.create",
-                &dovetail::sketch_call(&r, pick, u, v, n).to_string(),
-            )?)?;
+            let sk = parse(&create_sketch(&dovetail::sketch_call(&r, pick, u, v, n))?)?;
             let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
             commands::run("sketch.line", &dovetail::line_call(&r, &id).to_string())?;
             commands::run("sketch.finish", "{}")?;
@@ -425,10 +460,9 @@ mod component {
                 {
                     let rep = commands::run("solid.cylinder", &cyl.to_string())?;
                     let tool = created(&rep, "FDM D-shaft tool");
-                    let sk = parse(&commands::run(
-                        "sketch.create",
-                        &bearing::dshaft_flat_sketch_call(pick, n, u, v).to_string(),
-                    )?)?;
+                    let sk = parse(&create_sketch(&bearing::dshaft_flat_sketch_call(
+                        pick, n, u, v,
+                    ))?)?;
                     let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
                     if let Some(line) = bearing::dshaft_flat_line_call(&r, &id) {
                         commands::run("sketch.line", &line.to_string())?;
@@ -462,10 +496,7 @@ mod component {
             } else if let Some(hole) = cutout::d_hole(&r) {
                 d_flat_cut(pick, n, u, v, hole, r.depth)?;
             } else if let Some(points) = cutout::outline(&r) {
-                let sk = parse(&commands::run(
-                    "sketch.create",
-                    &cutout::sketch_call(&r.preset, pick, u, v).to_string(),
-                )?)?;
+                let sk = parse(&create_sketch(&cutout::sketch_call(&r.preset, pick, u, v))?)?;
                 let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
                 commands::run(
                     "sketch.line",
@@ -503,11 +534,13 @@ mod component {
             &dflat::tool_cylinder_call(pick, n, hole, depth, "FDM D-hole tool").to_string(),
         )?;
         let tool = created(&rep, "FDM D-hole tool");
-        let sk = parse(&commands::run(
-            "sketch.create",
-            &dflat::flat_sketch_call(pick, n, u, v, &nut::pick_name("D-hole flat", pick))
-                .to_string(),
-        )?)?;
+        let sk = parse(&create_sketch(&dflat::flat_sketch_call(
+            pick,
+            n,
+            u,
+            v,
+            &nut::pick_name("D-hole flat", pick),
+        ))?)?;
         let id = sk.get("sketch").cloned().unwrap_or(Value::Null);
         commands::run("sketch.line", &dflat::flat_line_call(hole, &id).to_string())?;
         commands::run("sketch.finish", "{}")?;
@@ -532,10 +565,7 @@ mod component {
             {
                 commands::run("solid.cylinder", &call.to_string())?;
             }
-            let sketch = parse(&commands::run(
-                "sketch.create",
-                &slot::bridge_sketch_call(pick, u, v).to_string(),
-            )?)?;
+            let sketch = parse(&create_sketch(&slot::bridge_sketch_call(pick, u, v))?)?;
             let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
             commands::run(
                 "sketch.line",
@@ -557,10 +587,7 @@ mod component {
                 ) {
                     commands::run("solid.cylinder", &call.to_string())?;
                 }
-                let csk_sk = parse(&commands::run(
-                    "sketch.create",
-                    &slot::bridge_sketch_call(pick, u, v).to_string(),
-                )?)?;
+                let csk_sk = parse(&create_sketch(&slot::bridge_sketch_call(pick, u, v))?)?;
                 let csk_id = csk_sk.get("sketch").cloned().unwrap_or(Value::Null);
                 commands::run(
                     "sketch.line",
@@ -582,10 +609,9 @@ mod component {
         for pick in &r.picks {
             let (n, x, y) = flat_face_frame(&pick.body, pick.index, "faces")?;
             let (u, v) = pcb_clip::rotate_frame(x, y, r.angle);
-            let sketch = parse(&commands::run(
-                "sketch.create",
-                &pcb_clip::clip_sketch_call(&r, pick, n, u, v).to_string(),
-            )?)?;
+            let sketch = parse(&create_sketch(&pcb_clip::clip_sketch_call(
+                &r, pick, n, u, v,
+            ))?)?;
             let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
             commands::run(
                 "sketch.line",

@@ -1,0 +1,39 @@
+{
+  "entry": "dovetail-joint",
+  "design": "big-plate.sc",
+  "params": {
+    "mode": "pin",
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          100,
+          150,
+          10
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "dovetails": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

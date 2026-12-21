@@ -1,0 +1,29 @@
+{
+  "entry": "keyhole-slot",
+  "design": "plate-with-keyhole.sc",
+  "params": {
+    "size": "M4",
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "keyholes": 1
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

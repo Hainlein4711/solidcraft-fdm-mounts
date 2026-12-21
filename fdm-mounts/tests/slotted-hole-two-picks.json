@@ -1,0 +1,40 @@
+{
+  "entry": "slotted-hole",
+  "design": "big-plate.sc",
+  "params": {
+    "size": "M4",
+    "counterbore": true,
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          100,
+          150,
+          10
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "count": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

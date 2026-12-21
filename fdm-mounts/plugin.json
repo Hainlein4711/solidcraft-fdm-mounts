@@ -1,7 +1,7 @@
 {
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "9 FDM hardware & mounting helpers: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-tie anchors, board/fan/VESA/NEMA mounts, dovetails, bearings & cutouts.",
   "capabilities": [
     "commands@0.2",
@@ -19,7 +19,8 @@
       "solid.combine",
       "sketch.create",
       "sketch.line",
-      "sketch.finish"
+      "sketch.finish",
+      "document.inspect"
     ],
     "entries": [
       {

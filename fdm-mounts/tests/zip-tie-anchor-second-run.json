@@ -1,0 +1,30 @@
+{
+  "entry": "zip-tie-anchor",
+  "design": "plate-with-zip-tie.sc",
+  "params": {
+    "size": "3.6",
+    "mode": "raised",
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          200,
+          150,
+          10
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "anchors": 1
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}
