@@ -117,6 +117,13 @@ Looking for heat-set insert holes, DIN 934/562 nut pockets & side slots, print o
 
 ---
 
+## Works well with
+
+- **[KiCad PCB Importer](https://workshop.solidcraft.io/plugin/hainlein/kicad-import)** — Import `.kicad_pcb` boards to align panel cutouts and snap clips with real connector positions.
+- **[Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures)** — Start with a parametric enclosure and customize it with cutouts, magnets, and clips.
+- **[Reference Parts](https://workshop.solidcraft.io/plugin/hainlein/reference-parts)** — Place accurate dev boards, fans, and displays before cutting mounting features.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Pair hardware mounts with heat-set inserts, nut pockets, and preflight checks.
+
 ## Feedback
 
 - Found a bug, missing a connector/board preset, or printed something with FDM Mounts & Hardware? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-fdm-mounts/issues). Every comment is read and answered.
