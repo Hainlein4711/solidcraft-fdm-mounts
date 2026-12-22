@@ -117,6 +117,10 @@ Looking for heat-set insert holes, DIN 934/562 nut pockets & side slots, print o
 
 ---
 
+## In SolidCraft
+
+![FDM Mounts & Hardware in SolidCraft](images/in-app.png)
+
 ## Works well with
 
 - **[KiCad PCB Importer](https://workshop.solidcraft.io/plugin/hainlein/kicad-import)** — Import `.kicad_pcb` boards to align panel cutouts and snap clips with real connector positions.
