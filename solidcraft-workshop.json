@@ -3,7 +3,7 @@
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
   "kind": "plugin",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Print-ready hardware on any face: magnet pockets, keyholes, zip-tie anchors, Pi/fan/NEMA/VESA hole patterns, connector cutouts, dovetails & bearing seats.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "fdm-mounts-0.4.3.zip",
+      "asset": "fdm-mounts-0.4.4.zip",
       "role": "package"
     },
     {
