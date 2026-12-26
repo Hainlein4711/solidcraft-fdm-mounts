@@ -8,6 +8,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/fdm_mounts.wasm -o fdm-mounts/fdm-mounts.wasm
 "$CLI" plugin check fdm-mounts
 "$CLI" plugin test fdm-mounts --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs fdm-mounts
 rm -f fdm-mounts.zip
 (cd fdm-mounts && zip -rq ../fdm-mounts.zip plugin.json fdm-mounts.wasm icons)
 echo "done: fdm-mounts.zip"
