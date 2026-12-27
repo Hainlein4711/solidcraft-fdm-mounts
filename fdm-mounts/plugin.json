@@ -1,7 +1,7 @@
 {
   "id": "fdm-mounts",
   "name": "FDM Mounts & Hardware",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "9 FDM hardware & mounting helpers: magnet pockets, keyhole & slotted holes, PCB snap clips, zip-tie anchors, board/fan/VESA/NEMA mounts, dovetails, bearings & cutouts.",
   "capabilities": [
     "commands@0.2",
@@ -56,6 +56,7 @@
             "preset": {
               "type": "string",
               "title": "Magnet preset",
+              "description": "Size of your magnet. For any other size choose one of the custom entries and fill in the fields below.",
               "default": "6x3",
               "oneOf": [
                 {
@@ -111,6 +112,7 @@
             "mode": {
               "type": "string",
               "title": "Mode",
+              "description": "Open: press or glue the magnet in from the face. Embedded: a closed chamber, so pause the print, lay the magnet in and carry on.",
               "default": "open",
               "oneOf": [
                 {
@@ -126,6 +128,7 @@
             "diameter": {
               "type": "number",
               "title": "Diameter",
+              "description": "Diameter of a custom round magnet.",
               "default": 0,
               "minimum": 0,
               "maximum": 100,
@@ -134,6 +137,7 @@
             "width": {
               "type": "number",
               "title": "Width",
+              "description": "Shorter side of a custom rectangular magnet.",
               "default": 0,
               "minimum": 0,
               "maximum": 100,
@@ -142,6 +146,7 @@
             "length": {
               "type": "number",
               "title": "Length",
+              "description": "Longer side of a custom rectangular magnet.",
               "default": 0,
               "minimum": 0,
               "maximum": 100,
@@ -150,6 +155,7 @@
             "thickness": {
               "type": "number",
               "title": "Thickness",
+              "description": "Thickness of a custom magnet.",
               "default": 0,
               "minimum": 0,
               "maximum": 50,
@@ -158,6 +164,7 @@
             "extra_depth": {
               "type": "number",
               "title": "Extra depth",
+              "description": "Makes the pocket deeper than the magnet, for glue or to sink it below the face.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 20,
@@ -166,6 +173,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Gap added on every side. 0 uses your saved default, or the tool's own value if you have not saved one.",
               "default": 0,
               "minimum": 0,
               "maximum": 2,
@@ -176,6 +184,7 @@
             "chamfer": {
               "type": "number",
               "title": "Lead-in chamfer",
+              "description": "Widens the edge of an open round pocket so the magnet goes in straight. 0 leaves it sharp.",
               "default": 0.3,
               "minimum": 0,
               "maximum": 3,
@@ -184,6 +193,7 @@
             "cover_thickness": {
               "type": "number",
               "title": "Cover thickness",
+              "description": "Material between the picked face and the closed chamber. Thinner covers hold more strongly. Only used in embedded mode.",
               "default": 0.6,
               "minimum": 0.2,
               "maximum": 5,
@@ -192,6 +202,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation",
+              "description": "Turns a rectangular pocket on the face. Has no effect on round magnets.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -200,11 +211,13 @@
             "vent_hole": {
               "type": "boolean",
               "title": "Vent / knock-out hole",
+              "description": "A 2 mm hole behind an open pocket that lets air out and lets you push the magnet out again.",
               "default": false
             },
             "vent_depth": {
               "type": "number",
               "title": "Vent hole depth",
+              "description": "How deep the vent hole goes, measured from the picked face. Make it at least as deep as the part to go right through.",
               "default": 10,
               "minimum": 1,
               "maximum": 200,
@@ -252,6 +265,7 @@
             "size": {
               "type": "string",
               "title": "Screw size",
+              "description": "Screw that sticks out of the wall. Custom needs head diameter, shank diameter and head height below.",
               "default": "M4",
               "oneOf": [
                 {
@@ -279,6 +293,7 @@
             "slot_length": {
               "type": "number",
               "title": "Slot length",
+              "description": "How far the part slides down until the screw head locks.",
               "default": 12,
               "minimum": 4,
               "maximum": 60,
@@ -287,6 +302,7 @@
             "angle": {
               "type": "number",
               "title": "Slide direction",
+              "description": "Direction of the narrow slot on the face, from the opening for the head. Turn it until the slot points up on the finished part.",
               "default": 90,
               "minimum": 0,
               "maximum": 360,
@@ -295,6 +311,7 @@
             "front_wall": {
               "type": "number",
               "title": "Front wall",
+              "description": "Material the screw head hooks behind. Thicker walls carry more but need a longer screw.",
               "default": 2.5,
               "minimum": 1,
               "maximum": 15,
@@ -303,6 +320,7 @@
             "head_diameter": {
               "type": "number",
               "title": "Head diameter",
+              "description": "Diameter of the screw head. 0 uses the value of the chosen size.",
               "default": 0,
               "minimum": 0,
               "maximum": 40,
@@ -311,6 +329,7 @@
             "shank_diameter": {
               "type": "number",
               "title": "Shank diameter",
+              "description": "Diameter of the screw shank. 0 uses the value of the chosen size.",
               "default": 0,
               "minimum": 0,
               "maximum": 25,
@@ -319,6 +338,7 @@
             "head_height": {
               "type": "number",
               "title": "Head height",
+              "description": "Height of the screw head. 0 uses the value of the chosen size.",
               "default": 0,
               "minimum": 0,
               "maximum": 20,
@@ -327,6 +347,7 @@
             "extra_depth": {
               "type": "number",
               "title": "Extra depth",
+              "description": "Extra room behind the screw head, so it does not scrape along the bottom.",
               "default": 0.5,
               "minimum": 0,
               "maximum": 20,
@@ -335,6 +356,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Gap added on every side. 0 uses your saved default, or the tool's own value if you have not saved one.",
               "default": 0,
               "minimum": 0,
               "maximum": 2,
@@ -384,6 +406,7 @@
             "size": {
               "type": "string",
               "title": "Zip-tie width",
+              "description": "Width of your cable tie. Custom needs width and thickness below.",
               "default": "3.6",
               "oneOf": [
                 {
@@ -411,6 +434,7 @@
             "mode": {
               "type": "string",
               "title": "Mode",
+              "description": "Raised: a bridge on top of the face. Recessed: a channel below the face, so nothing sticks out.",
               "default": "raised",
               "oneOf": [
                 {
@@ -426,6 +450,7 @@
             "tie_width": {
               "type": "number",
               "title": "Tie width",
+              "description": "Width of the cable tie. 0 uses the value of the chosen size.",
               "default": 0,
               "minimum": 0,
               "maximum": 20,
@@ -434,6 +459,7 @@
             "tie_height": {
               "type": "number",
               "title": "Tie thickness",
+              "description": "Thickness of the cable tie. 0 uses the value of the chosen size.",
               "default": 0,
               "minimum": 0,
               "maximum": 10,
@@ -442,6 +468,7 @@
             "bridge_length": {
               "type": "number",
               "title": "Bridge length",
+              "description": "Length of the bridge the tie goes under.",
               "default": 8,
               "minimum": 3,
               "maximum": 50,
@@ -451,6 +478,7 @@
             "wall": {
               "type": "number",
               "title": "Bridge wall",
+              "description": "Material over the tunnel for the tie. Thicker bridges hold more.",
               "default": 2,
               "minimum": 1,
               "maximum": 10,
@@ -459,6 +487,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation",
+              "description": "Turns the anchor on the face.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -467,6 +496,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Gap added on every side. 0 uses your saved default, or the tool's own value if you have not saved one.",
               "default": 0,
               "minimum": 0,
               "maximum": 2,
@@ -515,6 +545,7 @@
             "preset": {
               "type": "string",
               "title": "Pattern preset",
+              "description": "Hole spacing of the board, fan, motor or screen. Custom grid uses the spacing and number of holes below.",
               "default": "rpi-full",
               "oneOf": [
                 {
@@ -586,6 +617,7 @@
             "style": {
               "type": "string",
               "title": "Hole / boss style",
+              "description": "Posts with holes for heat-set inserts, holes for heat-set inserts in the part itself, or plain holes for screws to pass through.",
               "default": "insert-boss",
               "oneOf": [
                 {
@@ -605,6 +637,7 @@
             "size": {
               "type": "string",
               "title": "Thread override",
+              "description": "Uses another thread than the usual one for the pattern.",
               "default": "",
               "oneOf": [
                 {
@@ -648,6 +681,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation",
+              "description": "Turns the whole pattern around the picked point.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -656,6 +690,7 @@
             "hole_depth": {
               "type": "number",
               "title": "Hole depth",
+              "description": "Depth of plain screw holes. Holes for inserts follow the insert length instead.",
               "default": 10,
               "minimum": 1,
               "maximum": 200,
@@ -664,6 +699,7 @@
             "boss_height": {
               "type": "number",
               "title": "Boss height",
+              "description": "How far the posts stick out of the face. Only used with insert bosses.",
               "default": 6,
               "minimum": 2,
               "maximum": 100,
@@ -672,6 +708,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Boss wall",
+              "description": "Material around the hole in each post. Only used with insert bosses.",
               "default": 1.8,
               "minimum": 0.8,
               "maximum": 15,
@@ -680,6 +717,7 @@
             "base_chamfer": {
               "type": "number",
               "title": "Base flare",
+              "description": "Slope at the foot of each post that makes it stronger. Must be smaller than the post height.",
               "default": 0.8,
               "minimum": 0,
               "maximum": 10,
@@ -689,6 +727,7 @@
             "insert_length": {
               "type": "number",
               "title": "Insert length",
+              "description": "Length of your heat-set insert, from its data sheet.",
               "default": 4,
               "minimum": 1,
               "maximum": 60,
@@ -697,11 +736,13 @@
             "center_cutout": {
               "type": "boolean",
               "title": "Cut center opening (fans / NEMA 17)",
+              "description": "Also cuts the large opening in the middle, for the air of a fan or the collar of a NEMA 17 motor.",
               "default": false
             },
             "center_depth": {
               "type": "number",
               "title": "Center cutout depth",
+              "description": "Depth of the opening in the middle. Make it at least as deep as the part to go right through.",
               "default": 10,
               "minimum": 1,
               "maximum": 200,
@@ -710,6 +751,7 @@
             "spacing_x": {
               "type": "number",
               "title": "Grid X spacing",
+              "description": "Distance between the holes along X, centre to centre. Only used with the preset Custom rectangular grid.",
               "default": 40,
               "minimum": 4,
               "maximum": 400,
@@ -718,6 +760,7 @@
             "spacing_y": {
               "type": "number",
               "title": "Grid Y spacing",
+              "description": "Distance between the holes along Y, centre to centre. Only used with the preset Custom rectangular grid.",
               "default": 40,
               "minimum": 4,
               "maximum": 400,
@@ -726,6 +769,7 @@
             "count_x": {
               "type": "integer",
               "title": "Grid X count",
+              "description": "Number of holes along X. Only used with the preset Custom rectangular grid, at most 64 holes in all.",
               "default": 2,
               "minimum": 1,
               "maximum": 8
@@ -733,6 +777,7 @@
             "count_y": {
               "type": "integer",
               "title": "Grid Y count",
+              "description": "Number of holes along Y. Only used with the preset Custom rectangular grid, at most 64 holes in all.",
               "default": 2,
               "minimum": 1,
               "maximum": 8
@@ -779,6 +824,7 @@
             "mode": {
               "type": "string",
               "title": "Part",
+              "description": "The socket is cut into the part, the pin is added to the other part. Use the same sizes for both; the clearance is taken off the pin.",
               "default": "socket",
               "oneOf": [
                 {
@@ -794,6 +840,7 @@
             "neck_width": {
               "type": "number",
               "title": "Neck width",
+              "description": "Width at the narrowest place, level with the face.",
               "default": 10,
               "minimum": 3,
               "maximum": 100,
@@ -802,6 +849,7 @@
             "depth": {
               "type": "number",
               "title": "Depth",
+              "description": "How deep the socket is, or how far the pin sticks out.",
               "default": 5,
               "minimum": 1.5,
               "maximum": 50,
@@ -810,6 +858,7 @@
             "taper_angle": {
               "type": "number",
               "title": "Taper angle",
+              "description": "How far the sides lean. More holds better but leaves thinner edges.",
               "default": 15,
               "minimum": 5,
               "maximum": 35,
@@ -819,6 +868,7 @@
             "length": {
               "type": "number",
               "title": "Slide length",
+              "description": "Length of the joint in the direction it slides.",
               "default": 20,
               "minimum": 2,
               "maximum": 200,
@@ -827,6 +877,7 @@
             "angle": {
               "type": "number",
               "title": "Slide direction",
+              "description": "Direction in which the parts slide together on the face.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -835,6 +886,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Gap added on every side. 0 uses your saved default, or the tool's own value if you have not saved one.",
               "default": 0,
               "minimum": 0,
               "maximum": 2,
@@ -883,6 +935,7 @@
             "preset": {
               "type": "string",
               "title": "Bearing / Shaft",
+              "description": "Bearing or motor shaft the hole is made for. The custom entries use the fields below.",
               "default": "608",
               "oneOf": [
                 {
@@ -954,6 +1007,7 @@
             "outer_diameter": {
               "type": "number",
               "title": "Outer / shaft Ø",
+              "description": "Outer diameter of the bearing, or diameter of the shaft. 0 uses the value of the preset.",
               "default": 0,
               "minimum": 0,
               "maximum": 200,
@@ -962,6 +1016,7 @@
             "inner_diameter": {
               "type": "number",
               "title": "Inner bore Ø",
+              "description": "Hole in the bearing. 0 uses the value of the preset. Not used for D-shafts.",
               "default": 0,
               "minimum": 0,
               "maximum": 200,
@@ -970,6 +1025,7 @@
             "width": {
               "type": "number",
               "title": "Bearing width",
+              "description": "Width of the bearing. 0 uses the value of the preset. Not used for D-shafts.",
               "default": 0,
               "minimum": 0,
               "maximum": 100,
@@ -978,6 +1034,7 @@
             "extra_depth": {
               "type": "number",
               "title": "Extra seat depth",
+              "description": "Makes the seat deeper than the bearing is wide, so it sits slightly below the face.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 20,
@@ -986,6 +1043,7 @@
             "bore_depth": {
               "type": "number",
               "title": "Through bore depth",
+              "description": "Depth of the narrower hole behind the bearing, measured from the face. No deeper than the seat means no hole.",
               "default": 12,
               "minimum": 0,
               "maximum": 200,
@@ -994,6 +1052,7 @@
             "inner_clearance": {
               "type": "number",
               "title": "Shoulder step",
+              "description": "Keeps the narrower hole this much wider than the inner ring on each side, so the shoulder touches only the outer ring.",
               "default": 1.5,
               "minimum": 0.2,
               "maximum": 10,
@@ -1003,6 +1062,7 @@
             "chamfer": {
               "type": "number",
               "title": "Lead-in chamfer",
+              "description": "Widens the edge of the seat so the bearing goes in straight. 0 leaves it sharp.",
               "default": 0.4,
               "minimum": 0,
               "maximum": 3,
@@ -1011,6 +1071,7 @@
             "flat_height": {
               "type": "number",
               "title": "D-shaft flat height",
+              "description": "From the flat to the opposite side of the shaft, as in data sheets. 0 uses the value of the preset.",
               "default": 0,
               "minimum": 0,
               "maximum": 200,
@@ -1019,6 +1080,7 @@
             "shaft_depth": {
               "type": "number",
               "title": "D-shaft depth",
+              "description": "How deep the hole for a D-shaft goes.",
               "default": 10,
               "minimum": 1,
               "maximum": 200,
@@ -1027,6 +1089,7 @@
             "angle": {
               "type": "number",
               "title": "D-flat angle",
+              "description": "Turns the flat of a D-shaft hole.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -1035,6 +1098,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Gap added on every side. 0 uses your saved default, or the tool's own value if you have not saved one.",
               "default": 0,
               "minimum": 0,
               "maximum": 2,
@@ -1083,6 +1147,7 @@
             "preset": {
               "type": "string",
               "title": "Connector / Switch",
+              "description": "Part you want to fit. Sizes differ between makers, so check the data sheet of yours; the custom entries take any size.",
               "default": "kcd1",
               "oneOf": [
                 {
@@ -1226,6 +1291,7 @@
             "depth": {
               "type": "number",
               "title": "Cut depth",
+              "description": "Must be at least the thickness of the panel to go right through.",
               "default": 5,
               "minimum": 0.5,
               "maximum": 200,
@@ -1234,6 +1300,7 @@
             "width": {
               "type": "number",
               "title": "Width",
+              "description": "Width of a custom rectangle.",
               "default": 0,
               "minimum": 0,
               "maximum": 300,
@@ -1242,6 +1309,7 @@
             "height": {
               "type": "number",
               "title": "Height",
+              "description": "Height of a custom rectangle.",
               "default": 0,
               "minimum": 0,
               "maximum": 300,
@@ -1250,6 +1318,7 @@
             "diameter": {
               "type": "number",
               "title": "Diameter",
+              "description": "Diameter of a custom circle.",
               "default": 0,
               "minimum": 0,
               "maximum": 300,
@@ -1258,6 +1327,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation",
+              "description": "Turns the opening on the face, together with its mounting holes.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -1267,6 +1337,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Gap added on every side. 0 uses your saved default, or the tool's own value if you have not saved one.",
               "default": 0,
               "minimum": 0,
               "maximum": 2,
@@ -1321,6 +1392,7 @@
             "size": {
               "type": "string",
               "title": "Screw size",
+              "description": "Sets the width of the slot for a screw that passes through.",
               "default": "M4",
               "oneOf": [
                 {
@@ -1364,6 +1436,7 @@
             "width": {
               "type": "number",
               "title": "Custom width (0 = preset)",
+              "description": "Width of the slot. Required for a custom width.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 40.0,
@@ -1372,6 +1445,7 @@
             "slot_length": {
               "type": "number",
               "title": "Center-to-center travel",
+              "description": "How far the screw can move. The slot itself is longer by its own width.",
               "default": 10.0,
               "minimum": 2.0,
               "maximum": 80.0,
@@ -1380,6 +1454,7 @@
             "depth": {
               "type": "number",
               "title": "Slot depth",
+              "description": "Must be at least the thickness of the part to go right through.",
               "default": 10.0,
               "minimum": 1.0,
               "maximum": 100.0,
@@ -1388,6 +1463,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation angle",
+              "description": "Turns the slot on the face.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 360.0,
@@ -1397,11 +1473,13 @@
             "counterbore": {
               "type": "boolean",
               "title": "Stepped head counterbore slot",
+              "description": "Adds a wider step at the top, so the screw head sinks in and can still move along the slot.",
               "default": false
             },
             "head_depth": {
               "type": "number",
               "title": "Counterbore depth",
+              "description": "Depth of the step for the screw head. Must be at least 0.5 mm less than the slot depth.",
               "default": 3.2,
               "minimum": 1.0,
               "maximum": 30.0,
@@ -1410,6 +1488,7 @@
             "clearance": {
               "type": "number",
               "title": "Clearance per side (0 = saved)",
+              "description": "Gap added on every side. 0 uses your saved default, or the tool's own value if you have not saved one.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 2.0,
@@ -1457,6 +1536,7 @@
             "pcb_thickness": {
               "type": "number",
               "title": "PCB thickness",
+              "description": "Thickness of the board. Most boards are 1.6 mm.",
               "default": 1.6,
               "minimum": 0.8,
               "maximum": 4.0,
@@ -1465,6 +1545,7 @@
             "standoff_height": {
               "type": "number",
               "title": "Standoff height",
+              "description": "How far the board sits above the face. Leave room for solder joints and parts on the underside.",
               "default": 5.0,
               "minimum": 2.0,
               "maximum": 30.0,
@@ -1473,6 +1554,7 @@
             "clip_width": {
               "type": "number",
               "title": "Clip width",
+              "description": "Width of the clip along the edge of the board.",
               "default": 6.0,
               "minimum": 3.0,
               "maximum": 20.0,
@@ -1481,6 +1563,7 @@
             "arm_thickness": {
               "type": "number",
               "title": "Arm thickness",
+              "description": "Thickness of the springy arm. Thinner bends more easily, thicker holds better.",
               "default": 1.8,
               "minimum": 1.0,
               "maximum": 4.0,
@@ -1489,6 +1572,7 @@
             "hook_overhang": {
               "type": "number",
               "title": "Hook overhang",
+              "description": "How far the hook reaches over the board.",
               "default": 1.4,
               "minimum": 0.6,
               "maximum": 4.0,
@@ -1497,6 +1581,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation angle",
+              "description": "Turns the clip on the face so its hook points at the board.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 360.0,
@@ -1506,6 +1591,7 @@
             "clearance": {
               "type": "number",
               "title": "PCB fit clearance (0 = saved)",
+              "description": "Extra room above the board, under the hook. 0 uses your saved default.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 1.5,
@@ -1547,6 +1633,7 @@
             "reset": {
               "type": "boolean",
               "title": "Reset to built-in defaults",
+              "description": "Forgets your saved clearance, so every tool uses its own value again.",
               "default": false
             }
           },
