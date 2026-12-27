@@ -19,6 +19,7 @@ mod cutout;
 mod dflat;
 mod dovetail;
 mod heat_set;
+mod host;
 mod i18n;
 mod keyhole;
 mod label;
@@ -67,6 +68,17 @@ mod component {
         static NAMES: RefCell<Option<FeatureNames>> = const { RefCell::new(None) };
     }
 
+    /// The error with its field's dialog title in the text.
+    fn name_field(entry: &str, error: PluginError) -> PluginError {
+        match error {
+            PluginError::InvalidInput(FieldFailure { field, reason }) => {
+                let reason = crate::host::explain(entry, &field, &reason);
+                PluginError::InvalidInput(FieldFailure { field, reason })
+            }
+            other => other,
+        }
+    }
+
     /// Runs `sketch.create` under a name no other feature has yet (see `names.rs`), so a
     /// second pick or a second run does not fail with "another feature is called …".
     fn create_sketch(call: &Value) -> Result<String, PluginError> {
@@ -105,7 +117,7 @@ mod component {
             use_stored_language();
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            match entry.as_str() {
+            let result = match entry.as_str() {
                 "magnet-pocket" => magnet_pocket(&params),
                 "keyhole-slot" => keyhole_slot(&params),
                 "zip-tie-anchor" => zip_tie_anchor(&params),
@@ -121,7 +133,8 @@ mod component {
                     "entry",
                     tf("unknown entry `{0}`", &[&entry.as_str()]),
                 )),
-            }
+            };
+            result.map_err(|e| name_field(&entry, e))
         }
     }
 
