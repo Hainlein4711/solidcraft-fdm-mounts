@@ -66,6 +66,10 @@
     {
       "path": "images/pcb-snap-clip.png",
       "role": "image"
+    },
+    {
+      "path": "images/in-app.png",
+      "role": "image"
     }
   ]
 }
